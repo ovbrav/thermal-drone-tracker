@@ -1,0 +1,5 @@
+# The light set the tests need: no torch, no rfdetr, no GPU
+numpy==2.5.5
+pillow==13.0.0
+opencv-python-headless==5.1.0.95
+pytest==9.2.0

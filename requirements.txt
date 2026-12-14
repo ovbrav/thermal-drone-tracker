@@ -1,0 +1,10 @@
+# Detector and training on the Mac Studio (Apache-2.0 RF-DETR sizes only). Same pins as aerial-awareness,
+# so its existing virtualenv can run this repo as is.
+rfdetr==1.13.1
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.5.5
+pillow==13.0.0
+opencv-python==5.1.0.95
+gdown
+pytest==9.2.0
