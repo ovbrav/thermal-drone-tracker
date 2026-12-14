@@ -1,0 +1,11 @@
+data/
+raw/
+*.zip
+*.npz
+.venv*/
+__pycache__/
+.pytest_cache/
+runs/
+results/
+!results/README.md
+_toolkits/

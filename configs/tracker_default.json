@@ -1,0 +1,4 @@
+{"tracker": {"accept": 0.25, "present": 0.30, "presence_decay": 0.6, "coast": 3, "reacquire_after": 10,
+             "radius": 4.0, "radius_floor": 20.0, "radius_growth": 0.3, "w_motion": 0.5, "w_app": 0.35,
+             "w_size": 0.15, "score_power": 1.0, "velocity_gain": 0.5, "template_lr": 0.1,
+             "template_min": 0.6, "camera_motion": true}}
