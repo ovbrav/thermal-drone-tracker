@@ -7,7 +7,8 @@ set -eu
 D=$HOME/datasets/thermal-drone-tracker
 PY=${PY:-"$HOME/Library/Mobile Documents/com~apple~CloudDocs/drone test /drone-detector/.venv-rfdetr/bin/python"}
 mkdir -p $D/raw $D/_toolkits
-"$PY" -m pip -q install gdown
+# uv-made venvs have no pip: fall back to uv pip.
+"$PY" -c "import gdown" 2>/dev/null || "$PY" -m pip -q install gdown 2>/dev/null || uv pip install -q --python "$PY" gdown
 what=${1:-all}
 
 # Official toolkits: the attribute files (annos/<split>/att) and the reference scoring code live here.
