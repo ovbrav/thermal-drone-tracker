@@ -22,13 +22,13 @@ from tdt.detect import ROOT, load_cache
 from tdt.metrics import state_accuracy
 from tdt.tracker import TrackerConfig, track_cached
 
-SPACE = {  # name: (low, high, kind)
+SPACE = {  # name: (low, high, kind). Widened 2026-12-14: an oracle-detector trial run put coast and radius at the old upper edges.
     "accept": (0.05, 0.6, "float"),
     "present": (0.05, 0.6, "float"),
-    "presence_decay": (0.0, 0.9, "float"),
-    "coast": (0, 15, "int"),
-    "reacquire_after": (2, 40, "int"),
-    "radius": (1.5, 10.0, "float"),
+    "presence_decay": (0.0, 0.97, "float"),
+    "coast": (0, 40, "int"),
+    "reacquire_after": (2, 80, "int"),
+    "radius": (1.5, 20.0, "float"),
     "radius_growth": (0.0, 1.0, "float"),
     "w_motion": (0.1, 1.0, "float"),
     "w_app": (0.0, 1.0, "float"),
