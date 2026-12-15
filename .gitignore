@@ -6,6 +6,7 @@ raw/
 __pycache__/
 .pytest_cache/
 runs/
-results/
+results/*
 !results/README.md
+!results/baselines/
 _toolkits/
