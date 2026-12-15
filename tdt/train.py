@@ -53,6 +53,8 @@ def build_settings(a, device: str, classes: list[str], run_dir: Path) -> dict:
     if a.aug == "thermal":
         s["aug_config"] = THERMAL_AUG
         s["augmentation_backend"] = "albumentations"
+    if a.lr_encoder is not None:
+        s["lr_encoder"] = a.lr_encoder
     if a.lr_drop:
         s["lr_scheduler_kwargs"] = {"lr_drop": a.lr_drop}
     return s
@@ -71,6 +73,7 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--batch", type=int, default=2)
     ap.add_argument("--grad-accum", type=int, default=8)
     ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--lr-encoder", type=float, default=None, help="backbone LR (rfdetr default 1.5e-4); set it too when lowering --lr")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--run-root", type=Path, default=ROOT / "runs")
