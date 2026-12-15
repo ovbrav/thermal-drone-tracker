@@ -43,3 +43,33 @@ def test_train_dry_run_keeps_mps_fixes(tmp_path, capsys):
     train.main(["--data", str(tmp_path), "--dry-run"])
     s = json.loads(capsys.readouterr().out)
     assert s["multi_scale"] == "off" and s["checkpoint_interval"] == 1 and s["class_names"] == ["drone"]
+
+
+def test_demo_and_report_on_fake_data(tmp_path):
+    from tdt import demo, report
+
+    root = synth.make_dataset(tmp_path / "AntiUAV410", per_split={"test": 2}, n=60)
+    cache_root = tmp_path / "cache"
+    detect.main(["--root", str(root), "--split", "test", "--name", "oracle", "--detector", "oracle", "--out", str(cache_root)])
+    vid = tmp_path / "demo.mp4"
+    demo.main(["--root", str(root), "--cache", "oracle", "--seconds", "2", "--cache-root", str(cache_root), "--out", str(vid)])
+    assert vid.exists() and vid.stat().st_size > 0
+    demo.main(["--root", str(root), "--cache", "oracle", "--failures", "1", "--cache-root", str(cache_root),
+               "--out", str(tmp_path / "fail.mp4")])
+    out = tmp_path / "results"
+    run.main(["--root", str(root), "--split", "test", "--cache", "oracle", "--att-dir", str(root / "annos/test/att"),
+              "--cache-root", str(cache_root), "--out", str(out)])
+    rep = out / "oracle" / "AntiUAV410" / "test" / "default" / "report.json"
+    base = tmp_path / "base.json"
+    base.write_text(json.dumps({"mSA": 0.6769, "per_attribute": {"DBC": {"mSA": 0.6}}}))
+    report.main(["--ours", str(rep), "--baseline", str(base), "--out", str(tmp_path / "res"), "--no-chart"])
+    md = (tmp_path / "res.md").read_text()
+    assert "Overall mSA" in md and "SiamDT" in md and "Dynamic background clutter" in md
+
+
+def test_verdict_wording():
+    from tdt.report import verdict
+
+    assert verdict(0.675, 0.6769).startswith("level with")
+    assert verdict(0.70, 0.6769).startswith("above")
+    assert verdict(0.60, 0.6769).startswith("below")

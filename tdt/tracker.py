@@ -191,15 +191,20 @@ class SingleDroneTracker:
         return (self._box() if report else []), float(self.presence)
 
 
-def track_cached(init_box, cache: dict, cfg: TrackerConfig | None = None):
+def track_cached(init_box, cache: dict, cfg: TrackerConfig | None = None, missed: list | None = None):
     """Run on one sequence's cached detections (see tdt.detect.load_cache). Frame 1 reports the given
-    box, as the toolkits expect. -> (boxes, presence)."""
+    box, as the toolkits expect. -> (boxes, presence). If a list is passed as `missed`, it is filled with
+    the per-frame count of frames since the last accepted detection (0 = locked, >0 = coasting)."""
     trk = SingleDroneTracker(cfg)
     out, pres = [trk.init(init_box, cache.get("template"))], [1.0]
+    if missed is not None:
+        missed.append(0)
     for i in range(1, cache["n_frames"]):
         a, b = cache["offsets"][i], cache["offsets"][i + 1]
         patches = cache["patches"][a:b] if "patches" in cache else None
         box, p = trk.update(cache["boxes"][a:b], cache["scores"][a:b], patches, tuple(cache["shifts"][i]))
         out.append(box)
         pres.append(p)
+        if missed is not None:
+            missed.append(trk.missed)
     return out, pres
