@@ -32,9 +32,6 @@ if [[ $what == all || $what == cst ]]; then
   [[ -f $C/CST-AntiUAV.z07 ]] || "$PY" -m gdown --folder 13DIRzt1pC2c4Dhyi6yFhHBeMFoKPQtxU -O $C
   [[ -f $C/CST-AntiUAV.zip ]] || "$PY" -m gdown --folder 132CBS47zNjQemhBXGKTEsHdTgwiGzMub -O $C
   # Extraction is left manual (needs ~24 GB more free disk): join with `zip -s 0` or use 7-Zip.
-files per folder;
-  # if it stops early, download the folder in a browser instead (Baidu: pwd nayi).
-  [[ -d $D/raw/CST-AntiUAV ]] || "$PY" -m gdown --folder 13DIRzt1pC2c4Dhyi6yFhHBeMFoKPQtxU -O $D/raw/CST-AntiUAV \
-    || "$PY" -m gdown --folder 132CBS47zNjQemhBXGKTEsHdTgwiGzMub -O $D/raw/CST-AntiUAV
+  # gdown caps folders at 50 files; if it stops early, use a browser (Baidu: pwd nayi).
 fi
 du -sh $D/raw/* 2>/dev/null
