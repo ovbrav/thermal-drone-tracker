@@ -25,7 +25,14 @@ if [[ $what == all || $what == a410 ]]; then
   [[ -f $D/raw/a410_tracking_results.zip ]] || "$PY" -m gdown 1AlLpoMorj-7bKA1zqo1DkuEZ9h0jQs_- -O $D/raw/a410_tracking_results.zip
 fi
 if [[ $what == all || $what == cst ]]; then
-  # CST Anti-UAV, a Drive folder (README gives two mirrors). gdown caps folders at 50 files per folder;
+  # CST Anti-UAV: one split zip (2 GiB parts) spread over TWO Drive folders, not mirrors:
+  # folder 1 has .z01-.z07, folder 2 has .z08-.z10 + the final .zip (central directory). Need both.
+  # ~22 GB download, 23.5 GB / 246k files once extracted (CST-AntiUAV/CST-AntiUAV/{train,val,test}).
+  C=$D/raw/CST-AntiUAV; mkdir -p $C
+  [[ -f $C/CST-AntiUAV.z07 ]] || "$PY" -m gdown --folder 13DIRzt1pC2c4Dhyi6yFhHBeMFoKPQtxU -O $C
+  [[ -f $C/CST-AntiUAV.zip ]] || "$PY" -m gdown --folder 132CBS47zNjQemhBXGKTEsHdTgwiGzMub -O $C
+  # Extraction is left manual (needs ~24 GB more free disk): join with `zip -s 0` or use 7-Zip.
+files per folder;
   # if it stops early, download the folder in a browser instead (Baidu: pwd nayi).
   [[ -d $D/raw/CST-AntiUAV ]] || "$PY" -m gdown --folder 13DIRzt1pC2c4Dhyi6yFhHBeMFoKPQtxU -O $D/raw/CST-AntiUAV \
     || "$PY" -m gdown --folder 132CBS47zNjQemhBXGKTEsHdTgwiGzMub -O $D/raw/CST-AntiUAV
