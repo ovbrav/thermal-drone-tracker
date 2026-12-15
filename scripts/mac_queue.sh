@@ -10,7 +10,7 @@ mkdir -p $D/_logs; LOG=$D/_logs/queue.log
 log() { print -r -- "$(date '+%F %T') $*" >> $LOG; }
 cd "${0:A:h}/.." || exit 1
 log "armed: waiting for aerial-awareness jobs to finish"
-while pgrep -f "aerial\.(train_core|evaluate|persistence)|queue_thermal_v2|_tools/queue|supervise2" >/dev/null; do sleep 300; done
+while pgrep -f "aerial\.(train_core|evaluate|persistence)|queue_thermal_v2|_tools/queue|supervise2|final_score" >/dev/null; do sleep 300; done
 log "Mac is free"
 
 [[ -f $D/coco/$NAME/stats.json ]] || { log "build COCO"; "$PY" -m tdt.to_coco --root $A410 --out $D/coco/$NAME >> $LOG 2>&1; }
