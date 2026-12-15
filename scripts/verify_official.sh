@@ -2,7 +2,7 @@
 # Re-score our result files with the UNTOUCHED official Anti-UAV410 toolkit, so any published number
 # comes from their code, not ours. Usage: zsh scripts/verify_official.sh RESULTS_DIR [test|val]
 set -eu
-RES=${1:?results dir with <sequence>.txt files}; SPLIT=${2:-test}
+RES=${1:?results dir with <sequence>.txt files}; RES=${RES:A}; SPLIT=${2:-test}   # absolute: we cd below
 D=$HOME/datasets/thermal-drone-tracker
 PY=${PY:-"$HOME/Library/Mobile Documents/com~apple~CloudDocs/drone test /drone-detector/.venv-rfdetr/bin/python"}
 cd $D/_toolkits/Anti-UAV410
