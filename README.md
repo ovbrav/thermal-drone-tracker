@@ -45,12 +45,20 @@ code agrees to the last digit.
 
 ![State accuracy by attribute](docs/results_a410.png)
 
-**Main known weakness: false alarms.** When the drone is really gone, our tracker still draws a box
-on 313 of every 1,000 such frames on Anti-UAV410 and 328 on CST (the raw detector alone, at 0.5
-confidence, would be 131 and 84). SiamDT never reports "absent" at all (1,000 of 1,000), so we are
-still far ahead on those frames, but this is where most of the remaining points are. Other losses on
-Anti-UAV410 test: 6,624 frames where the drone was visible and we said absent, 6,081 with the box on
-the wrong object, 2,025 with a loose box, out of 129,652 frames.
+**Where the remaining points are.** Out of 129,652 Anti-UAV410 test frames, the biggest losses are
+6,624 frames where the drone was visible and we said absent, and 6,081 with the box on the wrong
+object (mostly clutter); then 2,025 with a loose box. False alarms are a smaller loss in points:
+when the drone is really gone we still draw a box on 313 of every 1,000 such frames (328 on CST;
+the raw detector alone, at 0.5 confidence, would be 131 and 84). SiamDT never reports "absent" at
+all (1,000 of 1,000). But drone-absent frames are only 2% of the test set (2,622 frames), so they
+cap what fixing false alarms can add.
+
+We tried that anyway (2026-12-16, val only): a minimum detector score for accepting a detection,
+since boxes drawn on clutter while the drone is gone score much lower (median 0.39) than correct
+locks (median 0.83). Tuned on val, it did not help (best 73.61 val mSA vs 73.65 for the frozen
+settings): what it saved on drone-absent frames it lost on real detections with low scores. The
+test set was not run again. The next gains are more likely in the detector (missed tiny drones,
+clutter it mistakes for drones) than in the tracker's "absent" logic.
 
 **Videos:** [`docs/demo.mp4`](docs/demo.mp4) (15 s, test video 3700000000002_153934_1: a drone about
 10 pixels across is tracked, flies out of view, the tracker says ABSENT, then re-acquires it when it
