@@ -102,14 +102,19 @@ def write_video(frames, path: Path, fps: int) -> None:
 
     path.parent.mkdir(parents=True, exist_ok=True)
     H, W = frames[0].shape[:2]
-    vw = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (W, H))
+    # H.264 ("avc1") plays in browsers and on GitHub; OpenCV's bundled FFmpeg writes it directly on most
+    # builds. Fall back to MPEG-4 Part 2 ("mp4v") plus an ffmpeg re-encode where it can't.
+    vw = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"avc1"), fps, (W, H))
+    h264 = vw.isOpened()
+    if not h264:
+        vw = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (W, H))
     for f in frames:
         vw.write(f if f.shape[:2] == (H, W) else cv2.resize(f, (W, H)))
     vw.release()
     import shutil
     import subprocess
 
-    if shutil.which("ffmpeg"):  # re-encode to H.264 so it plays in browsers and on GitHub
+    if not h264 and shutil.which("ffmpeg"):  # re-encode to H.264 so it plays in browsers and on GitHub
         tmp = path.with_name(path.stem + ".h264.mp4")
         ok = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-c:v", "libx264", "-pix_fmt",
                              "yuv420p", "-crf", "20", "-movflags", "+faststart", str(tmp)]).returncode == 0

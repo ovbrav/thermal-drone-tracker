@@ -1,0 +1,153 @@
+{
+ "variant": "cst",
+ "sequences": 60,
+ "mSA": 0.43069903133973575,
+ "per_attribute": {},
+ "per_sequence": {
+  "building_66": 0.27800608490707984,
+  "building_67": 0.21358754477807546,
+  "building_68": 0.5239591994830232,
+  "building_69": 0.6447974075123017,
+  "building_70": 0.3790364682831181,
+  "building_71": 0.2476467841328219,
+  "building_72": 0.36699226356960174,
+  "building_73": 0.5627547317747259,
+  "building_74": 0.44857630206395066,
+  "cn_mountains_30": 0.3071117755735806,
+  "cn_mountains_31": 0.23628661213498797,
+  "cn_mountains_32": 0.17709553022040722,
+  "cn_mountains_33": 0.42731610316815183,
+  "cn_mountains_34": 0.11051340030395591,
+  "cn_mountains_35": 0.6036748459868378,
+  "cn_mountains_36": 0.4234584919441164,
+  "cn_mountains_37": 0.20749765910330958,
+  "cn_mountains_38": 0.5516761809974514,
+  "cn_sky_11": 0.35845605086601184,
+  "cn_sky_12": 0.38695270486241734,
+  "cn_sky_13": 0.5475935009388037,
+  "cn_sky_14": 0.34409850660916724,
+  "cn_sky_15": 0.34694287330558904,
+  "cn_sky_16": 0.5584938279397288,
+  "jungle_10": 0.5305293527967151,
+  "jungle_11": 0.5688021740877585,
+  "jungle_12": 0.5578409499974212,
+  "jungle_13": 0.42295779256375315,
+  "jungle_14": 0.5107460004299267,
+  "jungle_15": 0.44306172382581044,
+  "jungle_16": 0.35953584055615495,
+  "jungle_17": 0.6926156443932754,
+  "jungle_18": 0.6827177770877187,
+  "jungle_19": 0.4122846190835905,
+  "jungle_7": 0.5126675607369099,
+  "jungle_8": 0.5049250176933266,
+  "jungle_9": 0.5788098956503184,
+  "urban-areas_24": 0.4699636280417926,
+  "urban-areas_25": 0.41146020477764533,
+  "urban-areas_26": 0.2505477011741074,
+  "urban-areas_35": 0.22254921055670118,
+  "urban-areas_36": 0.29682227777765724,
+  "urban-areas_37": 0.3746288689123626,
+  "urban-areas_38": 0.44639334364145755,
+  "urban-areas_39": 0.20853321994380117,
+  "urban-areas_40": 0.43918866546144536,
+  "urban-areas_41": 0.328439952055377,
+  "urban-areas_42": 0.2449912147387374,
+  "urban-areas_43": 0.369382612219578,
+  "urban-areas_44": 0.517733898152228,
+  "urban-areas_45": 0.5946026466340674,
+  "urban-areas_46": 0.30393732652573785,
+  "urban-areas_47": 0.587499471030452,
+  "urban-areas_48": 0.47496480987229256,
+  "water_20": 0.6155365792289454,
+  "water_21": 0.5993405164580978,
+  "water_22": 0.4802113771798148,
+  "water_23": 0.5350385410564168,
+  "water_24": 0.4940735506106954,
+  "water_25": 0.5460830649728402
+ },
+ "frame_totals": {
+  "frames": 72175,
+  "visible_frames": 59250,
+  "absent_frames": 12925,
+  "missed_frames": 14819,
+  "false_alarm_frames": 4241,
+  "low_iou_frames": 12601,
+  "wrong_object_frames": 5342
+ },
+ "false_alarms_per_1000_absent_frames": {
+  "tracker": 328.1,
+  "detector_at_0.5": 83.9,
+  "dbc_tracker": null,
+  "dbc_detector_at_0.5": null,
+  "absent_frames": 12925,
+  "dbc_absent_frames": 0
+ },
+ "tracker": {
+  "accept": 0.244,
+  "present": 0.187,
+  "presence_decay": 0.453,
+  "coast": 33,
+  "reacquire_after": 75,
+  "radius": 5.761,
+  "radius_floor": 20.0,
+  "radius_growth": 0.082,
+  "w_motion": 0.958,
+  "w_app": 0.637,
+  "w_size": 0.185,
+  "score_power": 1.254,
+  "velocity_gain": 0.097,
+  "template_lr": 0.1,
+  "template_min": 0.6,
+  "camera_motion": true
+ },
+ "model": "a410_s10_ft (RF-DETR Large, models/a410_s10_ft-rfdetr-large.pth)",
+ "config": "configs/tracker_tuned.json",
+ "per_attribute_official_cst": {
+  "OC": {
+   "mSA": 40.62,
+   "sequences": 40
+  },
+  "OV": {
+   "mSA": 42.21,
+   "sequences": 41
+  },
+  "SV": {
+   "mSA": 43.07,
+   "sequences": 60
+  },
+  "TC": {
+   "mSA": 42.49,
+   "sequences": 58
+  },
+  "DBC": {
+   "mSA": 40.12,
+   "sequences": 37
+  },
+  "CDB": {
+   "mSA": 44.51,
+   "sequences": 29
+  },
+  "FM": {
+   "mSA": 38.96,
+   "sequences": 22
+  },
+  "TS": {
+   "mSA": 42.77,
+   "sequences": 52
+  },
+  "SS": {
+   "mSA": 43.07,
+   "sequences": 60
+  },
+  "MS": {
+   "mSA": 41.37,
+   "sequences": 17
+  },
+  "NS": {
+   "mSA": 42.3,
+   "sequences": 8
+  }
+ },
+ "official_cst_toolkit_mSA": 43.07,
+ "setting": "zero-shot: detector trained on Anti-UAV410 only, tracker settings tuned on Anti-UAV410 val only; no CST data used"
+}

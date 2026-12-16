@@ -9,4 +9,5 @@ runs/
 results/*
 !results/README.md
 !results/baselines/
+!results/summary/
 _toolkits/
