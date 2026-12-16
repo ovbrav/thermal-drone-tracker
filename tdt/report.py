@@ -82,6 +82,16 @@ def chart(ours: dict, base: dict | None, name: str, path: Path) -> None:
     fig.savefig(path)
 
 
+def normalise(rep: dict) -> dict:
+    """Accept a report.json (fractions, key "mSA") or a results/baselines file (percent, "mSA_official_toolkit")."""
+    m = rep.get("mSA", rep.get("mSA_official_toolkit"))
+    scale = 100.0 if m is not None and m > 1 else 1.0
+    out = dict(rep)
+    out["mSA"] = m / scale if m is not None else None
+    out["per_attribute"] = {k: dict(v, mSA=v["mSA"] / scale) for k, v in rep.get("per_attribute", {}).items()}
+    return out
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ours", type=Path, required=True)
@@ -90,8 +100,8 @@ def main(argv=None) -> None:
     ap.add_argument("--out", type=Path, default=Path("docs/results"))
     ap.add_argument("--no-chart", action="store_true")
     a = ap.parse_args(argv)
-    ours = json.loads(a.ours.read_text())
-    base = json.loads(a.baseline.read_text()) if a.baseline else None
+    ours = normalise(json.loads(a.ours.read_text()))
+    base = normalise(json.loads(a.baseline.read_text())) if a.baseline else None
     a.out.parent.mkdir(parents=True, exist_ok=True)
     md = "\n\n".join(x for x in (table(ours, base, a.name), losses(ours)) if x) + "\n"
     a.out.with_suffix(".md").write_text(md)

@@ -1,0 +1,1157 @@
+{
+ "split": "test",
+ "sequences": 60,
+ "scored_with": "CST toolkit (PCwenyue/CST-Anti-UAV) ExperimentCSTAntiUAV.eval per sequence; per-attribute = mean SA over sequences flagged in annos/test/att columns 0-10 (OC, OV, SV, TC, DBC, CDB, FM, TS, SS, MS, NS), as the toolkit's report() does",
+ "source": "published tracking results zip (Google Drive 1APnukttZsoeFzRrsTYQY0aWxAlqU3QQU, linked from the CST toolkit README); all trackers trained on CST",
+ "note": "Each tracker folder holds two result copies; the one the toolkit's utils/trackers.py points to (.../results or .../result) is scored here and reproduces the published GlobalTrack 35.92 and SiamDT 35.84 exactly. GlobalTrack's other copy scores 35.42, SiamDT's 35.84.",
+ "published": {
+  "GlobalTrack": 35.92,
+  "SiamDT": 35.84
+ },
+ "trackers": {
+  "globaltrack": {
+   "mSA": 35.92,
+   "sequences": 60,
+   "result_dir": "globaltrack/results_CSTpth_CST/results",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 31.38,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 31.61,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 35.92,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 35.53,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 31.41,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 33.4,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 29.64,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 33.79,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 35.92,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 34.5,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 40.07,
+     "sequences": 8
+    }
+   }
+  },
+  "siamdt": {
+   "mSA": 35.84,
+   "sequences": 60,
+   "result_dir": "siamdt/results_CST_CST/results",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 31.79,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 31.79,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 35.84,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 35.46,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 32.12,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 34.36,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 31.28,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 33.72,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 35.84,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 36.65,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 42.35,
+     "sequences": 8
+    }
+   }
+  },
+  "prdimp": {
+   "mSA": 29.76,
+   "sequences": 60,
+   "result_dir": "prdimp/prdimp50_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 23.12,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 20.94,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 29.76,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 29.25,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 20.41,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 24.01,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 14.86,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 27.62,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 29.76,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 20.63,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 26.95,
+     "sequences": 8
+    }
+   }
+  },
+  "mixformer2": {
+   "mSA": 29.39,
+   "sequences": 60,
+   "result_dir": "mixformer2/student_288_depth8_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 23.87,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 22.1,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 29.39,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 29.31,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 21.34,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 24.53,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 17.82,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 27.47,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 29.39,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 24.66,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 29.95,
+     "sequences": 8
+    }
+   }
+  },
+  "aqatrack": {
+   "mSA": 27.6,
+   "sequences": 60,
+   "result_dir": "aqatrack/AQATrack-ep150-full-256_CST_CST/cstantiuav_test/aqatrack_hivitb_v1-150/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 20.05,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 19.08,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 27.6,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 27.45,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 18.79,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 20.78,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 11.2,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 24.95,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 27.6,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 19.72,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 24.47,
+     "sequences": 8
+    }
+   }
+  },
+  "romtrack": {
+   "mSA": 27.43,
+   "sequences": 60,
+   "result_dir": "romtrack/baseline_stage2_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 20.53,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 19.49,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 27.43,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 27.29,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 18.04,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 19.73,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 12.45,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 24.88,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 27.43,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 19.84,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 22.92,
+     "sequences": 8
+    }
+   }
+  },
+  "grm": {
+   "mSA": 26.96,
+   "sequences": 60,
+   "result_dir": "grm/vitb_256_ep300_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 19.73,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 18.54,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 26.96,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 26.79,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 17.0,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 20.36,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 9.79,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 24.71,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 26.96,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 17.19,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 23.41,
+     "sequences": 8
+    }
+   }
+  },
+  "droptrack": {
+   "mSA": 26.89,
+   "sequences": 60,
+   "result_dir": "droptrack/vitb_384_mae_ce_32x4_ep300_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 18.83,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 18.02,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 26.89,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 26.71,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 17.03,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 21.29,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 11.82,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 24.4,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 26.89,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 18.65,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 25.8,
+     "sequences": 8
+    }
+   }
+  },
+  "aiatrack": {
+   "mSA": 26.83,
+   "sequences": 60,
+   "result_dir": "aiatrack/baseline_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 21.41,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 18.72,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 26.83,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 26.69,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 20.36,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 24.52,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 15.3,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 24.38,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 26.83,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 22.32,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 26.21,
+     "sequences": 8
+    }
+   }
+  },
+  "seqtrack": {
+   "mSA": 26.53,
+   "sequences": 60,
+   "result_dir": "seqtrack/CST_seqtrack_b256_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 19.41,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 16.87,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 26.53,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 26.37,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 18.53,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 21.71,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 10.79,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 24.14,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 26.53,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 17.52,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 23.83,
+     "sequences": 8
+    }
+   }
+  },
+  "refocus": {
+   "mSA": 26.51,
+   "sequences": 60,
+   "result_dir": "refocus/vitb_refocus_CST_cstantiuav_ep60/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 19.16,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 17.05,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 26.51,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 26.33,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 17.7,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 20.31,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 12.34,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 23.89,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 26.51,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 20.63,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 25.39,
+     "sequences": 8
+    }
+   }
+  },
+  "mixformer": {
+   "mSA": 26.46,
+   "sequences": 60,
+   "result_dir": "mixformer/baseline_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 21.79,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 19.02,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 26.46,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 26.28,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 19.87,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 20.65,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 15.75,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 24.05,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 26.46,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 19.79,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 26.0,
+     "sequences": 8
+    }
+   }
+  },
+  "ostrack_256": {
+   "mSA": 26.34,
+   "sequences": 60,
+   "result_dir": "ostrack_256/vitb_256_mae_32x4_ep300_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 18.5,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 17.83,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 26.34,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 26.16,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 16.38,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 20.65,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 9.6,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 23.82,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 26.34,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 16.77,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 20.9,
+     "sequences": 8
+    }
+   }
+  },
+  "kys": {
+   "mSA": 26.28,
+   "sequences": 60,
+   "result_dir": "kys/default_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 15.69,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 14.68,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 26.28,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 25.74,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 14.15,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 17.75,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 8.73,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 25.19,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 26.28,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 10.6,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 16.28,
+     "sequences": 8
+    }
+   }
+  },
+  "stark_st": {
+   "mSA": 25.63,
+   "sequences": 60,
+   "result_dir": "stark_st/baseline_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 19.87,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 18.64,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 25.63,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 25.44,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 18.42,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 20.71,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 13.48,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 23.35,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 25.63,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 19.56,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 26.33,
+     "sequences": 8
+    }
+   }
+  },
+  "hiptrack": {
+   "mSA": 25.62,
+   "sequences": 60,
+   "result_dir": "hiptrack/hiptrack_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 18.26,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 17.3,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 25.62,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 25.41,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 16.69,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 19.15,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 11.82,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 23.09,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 25.62,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 19.2,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 25.55,
+     "sequences": 8
+    }
+   }
+  },
+  "ostrack_384": {
+   "mSA": 25.25,
+   "sequences": 60,
+   "result_dir": "ostrack_384/CST_vitb_384_mae_ce_32x4_ep300_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 18.55,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 17.21,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 25.25,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 25.02,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 17.0,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 20.17,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 11.32,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 22.71,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 25.25,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 16.97,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 21.66,
+     "sequences": 8
+    }
+   }
+  },
+  "artrack_384": {
+   "mSA": 25.19,
+   "sequences": 60,
+   "result_dir": "artrack_384/CST_artrack_384_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 19.63,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 17.45,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 25.19,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 24.97,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 18.47,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 20.39,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 12.5,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 22.68,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 25.19,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 18.21,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 24.55,
+     "sequences": 8
+    }
+   }
+  },
+  "artrack_256": {
+   "mSA": 25.14,
+   "sequences": 60,
+   "result_dir": "artrack_256/CST_artrack_256_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 17.62,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 16.53,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 25.14,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 24.92,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 16.88,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 21.58,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 10.08,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 22.27,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 25.14,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 18.49,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 26.25,
+     "sequences": 8
+    }
+   }
+  },
+  "stark_s": {
+   "mSA": 23.27,
+   "sequences": 60,
+   "result_dir": "stark_s/baseline_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 17.17,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 17.11,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 23.27,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 22.99,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 16.08,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 19.15,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 12.6,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 20.17,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 23.27,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 19.42,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 24.08,
+     "sequences": 8
+    }
+   }
+  },
+  "tomp": {
+   "mSA": 22.84,
+   "sequences": 60,
+   "result_dir": "tomp/tomp50_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 15.73,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 15.27,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 22.84,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 22.5,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 15.99,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 19.43,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 12.51,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 20.55,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 22.84,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 16.63,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 24.33,
+     "sequences": 8
+    }
+   }
+  },
+  "cmd-tir": {
+   "mSA": 15.85,
+   "sequences": 60,
+   "result_dir": "cmd-tir/super_dimp_CST_CST/result",
+   "boxes_on_absent_frames_per_1000": 1000.0,
+   "per_attribute": {
+    "OC": {
+     "mSA": 11.09,
+     "sequences": 40
+    },
+    "OV": {
+     "mSA": 11.49,
+     "sequences": 41
+    },
+    "SV": {
+     "mSA": 15.85,
+     "sequences": 60
+    },
+    "TC": {
+     "mSA": 15.13,
+     "sequences": 58
+    },
+    "DBC": {
+     "mSA": 11.5,
+     "sequences": 37
+    },
+    "CDB": {
+     "mSA": 13.02,
+     "sequences": 29
+    },
+    "FM": {
+     "mSA": 7.04,
+     "sequences": 22
+    },
+    "TS": {
+     "mSA": 15.39,
+     "sequences": 52
+    },
+    "SS": {
+     "mSA": 15.85,
+     "sequences": 60
+    },
+    "MS": {
+     "mSA": 9.22,
+     "sequences": 17
+    },
+    "NS": {
+     "mSA": 13.79,
+     "sequences": 8
+    }
+   }
+  }
+ }
+}

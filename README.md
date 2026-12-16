@@ -4,8 +4,70 @@ Find a drone a few pixels wide in thermal video, hold the track through clutter,
 leaves view, and pick it up again when it comes back. Scored with mean state accuracy (mSA) on the
 Anti-UAV410 test set, where the published SiamDT tracker scores **67.69 mSA**.
 
-> Status (2026-12-14): code skeleton with smoke tests on fake data. No real-data results yet: the
-> detector trains on the Mac Studio once the current aerial-awareness job finishes.
+## Results (2026-12-15)
+
+| Test set | Ours | Published baseline, re-scored by us with the official code |
+|---|---|---|
+| **Anti-UAV410 test** (120 videos) | **71.02 mSA** | SiamDT 68.19 (67.69 in its paper) |
+| **CST Anti-UAV test** (60 videos), zero-shot | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84, both trained on CST |
+
+Both of our numbers come from the official toolkits' own scoring code, run on our result files
+(`scripts/verify_official.sh` for Anti-UAV410, the CST toolkit's `eval()` for CST); our own metric
+code agrees to the last digit.
+
+* **Anti-UAV410:** 2.83 points above SiamDT, the published tracker we re-scored. SiamDT's released
+  result files score 68.19 against the current test labels, not the 67.69 in its paper, so we compare
+  against 68.19. Newer trackers may report higher numbers; we have not checked or re-scored those yet,
+  so this is "above the published results we re-scored", not a claim to be the best there is.
+* **CST Anti-UAV, zero-shot:** our detector never saw a CST frame and the tracker settings were tuned
+  on Anti-UAV410 val only. The two baselines were trained on CST; their published 35.92 and 35.84
+  reproduce exactly from the released result files (`results/baselines/cst_test.json`).
+
+**Anti-UAV410 test by attribute** (number of videos in brackets; from `docs/results_a410.md`):
+
+| | Ours | SiamDT | Gap |
+|---|---|---|---|
+| Overall (120) | **71.02** | 68.19 | +2.83 |
+| Thermal crossover (81) | 67.91 | 63.98 | +3.93 |
+| Out of view (31) | 66.30 | 59.06 | +7.24 |
+| Scale variation (27) | 64.41 | 60.64 | +3.77 |
+| Fast motion (52) | 67.88 | 64.21 | +3.67 |
+| Occlusion (12) | 55.39 | 43.94 | +11.45 |
+| Dynamic background clutter (21) | 60.74 | 53.51 | +7.23 |
+| Tiny size (33) | 61.36 | 55.99 | +5.37 |
+| Small size (87) | 68.06 | 64.03 | +4.03 |
+| Medium size (84) | 73.15 | 70.65 | +2.50 |
+| Normal size (32) | 75.39 | 72.97 | +2.42 |
+
+![State accuracy by attribute](docs/results_a410.png)
+
+**Main known weakness: false alarms.** When the drone is really gone, our tracker still draws a box
+on 313 of every 1,000 such frames on Anti-UAV410 and 328 on CST (the raw detector alone, at 0.5
+confidence, would be 131 and 84). SiamDT never reports "absent" at all (1,000 of 1,000), so we are
+still far ahead on those frames, but this is where most of the remaining points are. Other losses on
+Anti-UAV410 test: 6,624 frames where the drone was visible and we said absent, 6,081 with the box on
+the wrong object, 2,025 with a loose box, out of 129,652 frames.
+
+**Videos:** [`docs/demo.mp4`](docs/demo.mp4) (15 s, test video 3700000000002_153934_1: a drone about
+10 pixels across is tracked, flies out of view, the tracker says ABSENT, then re-acquires it when it
+comes back) and [`docs/failures.mp4`](docs/failures.mp4) (the three lowest-scoring test videos, 3 s
+each: a tiny drone missed against hills, a box stuck on city clutter next to the drone, and a miss
+under a camera's on-screen overlay).
+
+**How these numbers were made:**
+
+1. RF-DETR Large (COCO weights) trained on Anti-UAV410 train for 6 epochs (learning rate 1e-4), stopped
+   when val accuracy levelled off (best val box mAP50-95 0.523), then fine-tuned for 5 epochs at a
+   tenth of the learning rate from the best epoch. The queue kept whichever model scored higher on
+   val: the fine-tuned one, 0.5235 vs 0.5229 (a tie in practice).
+2. Tracker settings tuned on Anti-UAV410 **val** only (400 random trials: 73.65 val mSA, 73.40 with
+   defaults), then frozen in `configs/tracker_tuned.json` and committed before the test set was run.
+3. Test run **once** with those frozen settings, re-scored with the official toolkit.
+4. CST: the same model and frozen settings, no CST tuning or training.
+
+Summary files: `results/summary/a410_test_report.json`, `results/summary/cst_test_report.json`
+(including CST's own 11 attributes), `results/baselines/siamdt_test.json` (64 published Anti-UAV410
+trackers re-scored), `results/baselines/cst_test.json` (22 published CST trackers re-scored).
 
 ## How it works
 
