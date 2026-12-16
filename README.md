@@ -2,7 +2,7 @@
 
 Find a drone a few pixels wide in thermal video, hold the track through clutter, say "absent" when it
 leaves view, and pick it up again when it comes back. Scored with mean state accuracy (mSA) on the
-Anti-UAV410 test set, where the published SiamDT tracker scores **67.69 mSA**.
+Anti-UAV410 and CST Anti-UAV test sets, against published trackers re-scored with the official code.
 
 ## Results (2026-12-15)
 
@@ -17,8 +17,12 @@ code agrees to the last digit.
 
 * **Anti-UAV410:** 2.83 points above SiamDT, the published tracker we re-scored. SiamDT's released
   result files score 68.19 against the current test labels, not the 67.69 in its paper, so we compare
-  against 68.19. Newer trackers may report higher numbers; we have not checked or re-scored those yet,
-  so this is "above the published results we re-scored", not a claim to be the best there is.
+  against 68.19. A literature search (Dec 2026, not exhaustive) found newer trackers reporting state
+  accuracy on Anti-UAV410 up to 69.18 (MCATrack, ICCV 2025, "Tracking Tiny Drones against Clutter",
+  Table 4); others reported 68.58 (Enhanced-SiamDT), 68.5 (CMRTrack), 67.03 (SiamDiff) and 66.3
+  (UAUTrack). Those are as published: their result files are not released, so we could not re-score
+  them. Our 71.02 is 1.84 above the highest of them; we say "above the best published result we
+  found", not "state of the art".
 * **CST Anti-UAV, zero-shot:** our detector never saw a CST frame and the tracker settings were tuned
   on Anti-UAV410 val only. The two baselines were trained on CST; their published 35.92 and 35.84
   reproduce exactly from the released result files (`results/baselines/cst_test.json`).
