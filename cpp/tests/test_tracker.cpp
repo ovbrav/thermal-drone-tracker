@@ -72,7 +72,8 @@ static void patches_and_camera_shift() {
   CHECK(std::abs(s) < 1e-3 && std::abs(n - 1) < 1e-4);  // zero-mean, unit-norm
   CHECK(!patch_valid(init_patch(img, {500, 500, 5, 5})));  // off-image: no patch
   cv::Mat shifted;
-  cv::Mat M = (cv::Mat_<double>(2, 3) << 1, 0, 6, 0, 1, -4);
+  const double m[6] = {1, 0, 6, 0, 1, -4};  // OpenCV 5 has no Mat_ comma initializer
+  const cv::Mat M = cv::Mat(2, 3, CV_64F, const_cast<double*>(m)).clone();
   cv::warpAffine(img, shifted, M, img.size(), cv::INTER_NEAREST, cv::BORDER_REFLECT);
   auto [dx, dy] = camera_shift(img, shifted);
   CHECK(std::abs(dx - 6) < 1.0 && std::abs(dy + 4) < 1.0);
