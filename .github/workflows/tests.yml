@@ -12,3 +12,25 @@ jobs:
           cache-dependency-path: requirements-ci.txt
       - run: pip install -r requirements-ci.txt
       - run: python -m pytest -q tests
+
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: sudo apt-get update && sudo apt-get install -y libopencv-dev nlohmann-json3-dev
+      - run: pip install -r requirements-ci.txt
+      - name: build (tracker core; no ONNX Runtime needed)
+        run: cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release && cmake --build cpp/build -j 4
+      - run: ctest --test-dir cpp/build --output-on-failure
+      - name: C++ tracker matches the Python tracker frame for frame (synthetic data)
+        run: |
+          python cpp/scripts/make_synth_caches.py --out /tmp/synth
+          for cfg in "" "--config configs/tracker_tuned.json"; do
+            python cpp/scripts/cpp_parity.py --root /tmp/synth/AntiUAV410 --split val --cache /tmp/synth/cache \
+              --bin cpp/build/tdt_track_cached --work /tmp/parity --tol 0 $cfg
+          done

@@ -11,3 +11,4 @@ results/*
 !results/baselines/
 !results/summary/
 _toolkits/
+cpp/build*/
