@@ -15,7 +15,7 @@ company product without asking the authors.
   The Anti-UAV410 toolkit also ships SiamDT's raw result files, so we re-score them with the official
   code ourselves before comparing.
 * **35.92 mSA**: GlobalTrack, trained and tested on CST Anti-UAV (best there; SiamDT 35.84). On tiny
-  drones GlobalTrack drops to 15.83. Our CST number is zero-shot (no CST training), so it is a harder
+  drones GlobalTrack drops to 15.83. Our CST number uses no CST training (trained only on Anti-UAV410), so it is a harder
   setting, and we will say so.
 
 ## Metric

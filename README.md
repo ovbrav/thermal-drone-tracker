@@ -12,25 +12,34 @@ Anti-UAV410 and CST Anti-UAV test sets, against published trackers re-scored wit
 | Test set | Ours | Published baseline, re-scored by us with the official code |
 |---|---|---|
 | **Anti-UAV410 test** (120 videos) | **71.02 mSA** | SiamDT 68.19 (67.69 in its paper) |
-| **CST Anti-UAV test** (60 videos), zero-shot | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84, both trained on CST |
+| **CST Anti-UAV test** (60 videos), trained only on Anti-UAV410 | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84 trained on CST; about 31 when trained on Anti-UAV410 only, as we were |
 
 Both of our numbers come from the official toolkits' own scoring code, run on our result files
-(`scripts/verify_official.sh` for Anti-UAV410, the CST toolkit's `eval()` for CST); our own metric
-code agrees to the last digit.
+(`scripts/verify_official.sh` for Anti-UAV410, the CST toolkit's sequence-level `eval()` for CST);
+our own metric code agrees to the last digit. mSA here is the toolkits' state accuracy (SA), averaged
+over sequences; papers usually just call it SA. Training data: the Anti-UAV410 train split only
+(detector started from the public COCO-pretrained RF-DETR checkpoint), no other drone data.
 
 * **Anti-UAV410:** 2.83 points above SiamDT, the published tracker we re-scored. SiamDT's released
   result files score 68.19 against the current test labels, not the 67.69 in its paper, so we compare
   against 68.19. A literature search (Dec 2026, not exhaustive) found newer trackers reporting state
   accuracy on Anti-UAV410 up to 69.18 (MCATrack, ICCV 2025, "Tracking Tiny Drones against Clutter",
-  Table 4); others reported 68.58 (Enhanced-SiamDT), 68.5 (CMRTrack), 67.03 (SiamDiff) and 66.3
-  (UAUTrack). Those are as published: their result files are not released, so we could not re-score
-  them. Our 71.02 is 1.84 above the highest of them; we say "above the best published result we
-  found", not "state of the art".
-* **CST Anti-UAV, zero-shot:** our detector never saw a CST frame and the tracker settings were tuned
-  on Anti-UAV410 val only. The two baselines were trained on CST; their published 35.92 and 35.84
-  reproduce exactly from the released result files (`results/baselines/cst_test.json`).
+  Table 4); others reported 69.1 (DAFTrack, Remote Sensing, Dec 2026), 69.1 (FSTC-DiMP), 68.81
+  (DLST, CVPR Workshops 2025), 68.58 (Enhanced-SiamDT), 67.03 (SiamDiff) and 66.3 (UAUTrack). Those
+  are as published: their result files are not released, so we could not re-score them. Our 71.02 is
+  1.84 above the highest of them; we say "above the best published result we found", not "state of
+  the art". One 2025 preprint (SiamDFF) prints 72.1 on "UAV410", but its GlobalTrack row is 60.1
+  against 66.4 everywhere else, so it appears to use a different protocol and is not compared here.
+* **CST Anti-UAV, trained only on Anti-UAV410:** our detector never saw a CST frame and the tracker
+  settings were tuned on Anti-UAV410 val only. (We avoid "zero-shot": the model was trained on thermal
+  drone tracking, just not on CST.) The fairest comparison is the CST paper's own runs of SiamDT and
+  GlobalTrack trained on Anti-UAV410 only, which score 30.95 and 30.96 (its Table 4). The versions
+  trained on CST score 35.92 and 35.84, and those reproduce exactly from the released result files
+  (`results/baselines/cst_test.json`).
 
-**Anti-UAV410 test by attribute** (number of videos in brackets; from `docs/results_a410.md`):
+**Anti-UAV410 test by attribute** (number of videos in brackets; from `docs/results_a410.md`). We are
+ahead of SiamDT on all 10 attributes; per-attribute results for MCATrack and the other newer trackers
+are not published, so this comparison is against SiamDT only:
 
 | | Ours | SiamDT | Gap |
 |---|---|---|---|
@@ -112,8 +121,8 @@ Detections are cached once per split (`tdt/detect.py`); the tracker and its thre
   occlusion, background clutter, ...), where the points were lost (missed, false alarm, wrong object,
   loose box), false alarms per 1,000 drone-absent frames for the raw detector and the tracker, and the
   same on the background-clutter videos (birds, clouds, buildings).
-* Zero-shot on **CST Anti-UAV** test (no CST training), best published there: 35.92 mSA (GlobalTrack,
-  trained on CST).
+* **CST Anti-UAV** test with no CST training. Best published there: 35.92 mSA (GlobalTrack, trained
+  on CST); about 31 for trackers trained on Anti-UAV410 only (CST paper, Table 4).
 * An "oracle" run (true boxes plus noise and clutter) separates tracker errors from detector errors.
 * Wording: "level with" the published number unless the result clearly beats it.
 
