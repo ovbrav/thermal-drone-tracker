@@ -93,6 +93,14 @@ Summary files: `results/summary/a410_test_report.json`, `results/summary/cst_tes
 (including CST's own 11 attributes), `results/baselines/siamdt_test.json` (64 published Anti-UAV410
 trackers re-scored), `results/baselines/cst_test.json` (22 published CST trackers re-scored).
 
+## C++ edge version
+
+`cpp/` is a C++17 version of the full tracker that runs the detector through ONNX Runtime on the CPU, with no Python
+at run time. On val it gives the same results as the Python pipeline. The tracker scores 73.65 mSA on all 90
+sequences, the same as Python, and no frame differs. The full C++ pipeline from JPEG frames scores 72.19, the same as
+Python on a 10-sequence subset. It runs at 3.8 fps on 6 CPU threads of an M5 Max, and the 672 px model runs at 8 fps
+for 0.7 mSA less. Build steps, edge versions (INT8, 672 px) and latency tables are in [cpp/README.md](cpp/README.md).
+
 ## How it works
 
 Tracking by detection, in three parts:

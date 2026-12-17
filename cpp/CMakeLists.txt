@@ -24,13 +24,24 @@ add_executable(tdt_tests tests/test_tracker.cpp)
 target_link_libraries(tdt_tests tdt_core)
 add_test(NAME tracker COMMAND tdt_tests)
 
-# ONNX Runtime: Homebrew (`brew install onnxruntime`) or a release tarball via -DONNXRUNTIME_ROOT=...
-find_path(ORT_INCLUDE onnxruntime_cxx_api.h
-          HINTS ${ONNXRUNTIME_ROOT}/include /opt/homebrew/include /usr/local/include
-          PATH_SUFFIXES onnxruntime onnxruntime/core/session)
-find_library(ORT_LIB onnxruntime HINTS ${ONNXRUNTIME_ROOT}/lib /opt/homebrew/lib /usr/local/lib)
+# ONNX Runtime: prefer Microsoft's release tarball via -DONNXRUNTIME_ROOT=<unpacked folder>.
+# Homebrew's build works but ran the detector about 2x slower (4x on one thread) on an M5 Max,
+# most likely because it lacks the KleidiAI Arm kernels the official builds use; see cpp/README.md.
+if(ONNXRUNTIME_ROOT)
+  find_path(ORT_INCLUDE onnxruntime_cxx_api.h PATHS ${ONNXRUNTIME_ROOT}/include
+            PATH_SUFFIXES onnxruntime onnxruntime/core/session NO_DEFAULT_PATH)
+  find_library(ORT_LIB onnxruntime PATHS ${ONNXRUNTIME_ROOT}/lib NO_DEFAULT_PATH)
+else()
+  find_path(ORT_INCLUDE onnxruntime_cxx_api.h HINTS /opt/homebrew/include /usr/local/include
+            PATH_SUFFIXES onnxruntime onnxruntime/core/session)
+  find_library(ORT_LIB onnxruntime HINTS /opt/homebrew/lib /usr/local/lib)
+endif()
 if(ORT_INCLUDE AND ORT_LIB)
   message(STATUS "ONNX Runtime: ${ORT_LIB}")
+  if(ORT_LIB MATCHES "homebrew|Cellar")
+    message(WARNING "Using Homebrew's ONNX Runtime, which measured ~2x slower than the official build. "
+                    "For speed numbers, pass -DONNXRUNTIME_ROOT=<onnxruntime-osx-arm64-x.y.z folder>.")
+  endif()
   add_library(tdt_detector src/detector.cpp)
   target_include_directories(tdt_detector PUBLIC include ${ORT_INCLUDE})
   target_link_libraries(tdt_detector PUBLIC tdt_core ${ORT_LIB})
@@ -38,6 +49,8 @@ if(ORT_INCLUDE AND ORT_LIB)
   target_link_libraries(tdt_track tdt_detector)
   add_executable(tdt_bench apps/tdt_bench.cpp)
   target_link_libraries(tdt_bench tdt_detector)
+  get_filename_component(ORT_LIB_DIR ${ORT_LIB} DIRECTORY)
+  set_target_properties(tdt_track tdt_bench PROPERTIES BUILD_RPATH ${ORT_LIB_DIR})
 else()
   message(STATUS "ONNX Runtime not found: building the tracker core and tdt_track_cached only")
 endif()

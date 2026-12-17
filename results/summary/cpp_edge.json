@@ -1,0 +1,40 @@
+{
+ "what": "C++ port (cpp/) checked against the Python pipeline, and CPU speed of the ONNX detector",
+ "date": "2026-12-17",
+ "machine": "Mac Studio, Apple M5 Max (6 performance + 12 efficiency cores), CPU only, macOS 27.3",
+ "onnxruntime": "1.32.0 (library from the official pip wheel; Homebrew build also measured)",
+ "tracker_parity_val_all": {
+  "sequences": 90, "frames": 94711, "mSA_python": 73.65, "mSA_cpp": 73.65,
+  "frames_differing": 0, "max_box_diff_px": 0.001, "tracker_us_per_frame": 0.55,
+  "note": "same cached detections fed to both trackers (cpp/scripts/cpp_parity.py)"
+ },
+ "end_to_end_val_subset": {
+  "subset": "every 9th val sequence, 10 sequences, 11,296 frames",
+  "python_reference_mSA": 72.19,
+  "fp32_896": {"mSA": 72.19, "frames_same_present_absent_call": 11296,
+               "top_score_absdiff_median": 4e-7, "top_score_absdiff_max": 0.0078,
+               "top_box_diff_px_median": 3e-5, "top_box_diff_px_max": 0.026},
+  "int8_dynamic_896": {"mSA": 71.92, "frames_same_present_absent_call": 11102,
+                       "top_score_absdiff_median": 0.009, "top_score_absdiff_p99": 0.15},
+  "fp32_672": {"mSA": 71.51, "frames_same_present_absent_call": 10966,
+               "top_score_absdiff_median": 0.046, "top_score_absdiff_p99": 0.39}
+ },
+ "detector_latency_ms_p50": {
+  "frames": "640x512, sequence 03_7951_1500-2999, 30 runs after 5 warm-up",
+  "official_build": {
+   "fp32_896": {"1": 607, "2": 517, "4": 319, "6": 272},
+   "int8_896": {"1": 647, "2": 482, "4": 292, "6": 235},
+   "fp32_672": {"1": 280, "2": 236, "4": 144, "6": 123}
+  },
+  "homebrew_build": {
+   "fp32_896": {"1": 2714, "2": 1330, "4": 773, "6": 561},
+   "int8_896": {"1": 1539, "2": 786, "4": 458, "6": 334},
+   "fp32_672": {"1": 1275, "2": 622, "4": 357, "6": 267}
+  }
+ },
+ "end_to_end_fp32_896_6_threads_official_build": {
+  "sequence": "03_7951_1500-2999 (1500 frames)", "ms_per_frame_mean": 263.6, "fps": 3.79,
+  "breakdown_ms": {"decode": 2.6, "preprocess": 0.7, "inference": 259.5, "patches_shift_tracker": 0.7}
+ },
+ "python_onnxruntime_same_model_ms_p50": {"1": 613, "6": 270}
+}
