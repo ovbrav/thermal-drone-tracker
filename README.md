@@ -27,9 +27,14 @@ over sequences; papers usually just call it SA. Training data: the Anti-UAV410 t
   Table 4); others reported 69.1 (DAFTrack, Remote Sensing, Dec 2026), 69.1 (FSTC-DiMP), 68.81
   (DLST, CVPR Workshops 2025), 68.58 (Enhanced-SiamDT), 67.03 (SiamDiff) and 66.3 (UAUTrack). Those
   are as published: their result files are not released, so we could not re-score them. Our 71.02 is
-  1.84 above the highest of them; we say "above the best published result we found", not "state of
-  the art". One 2025 preprint (SiamDFF) prints 72.1 on "UAV410", but its GlobalTrack row is 60.1
-  against 66.4 everywhere else, so it appears to use a different protocol and is not compared here.
+  1.84 above the highest of them. One paper does print a higher number: SiamDFF (Fang et al., arXiv
+  2512.04581, listed as accepted by IEEE Transactions on Multimedia) reports 0.721 mSA on "UAV410" in
+  its supplementary Table VIII. That table does not say which split was used, how the baselines were
+  trained, or how mSA was computed, and its baselines score far below their standard-protocol numbers
+  (GlobalTrack 60.1 there vs 66.3-66.45 in the Anti-UAV410, UAUTrack and MCATrack papers; ROMTrack
+  30.9 vs 55.7). So we cannot tell whether 72.1 is comparable, and we do not claim to beat it. Our
+  wording: "above every published Anti-UAV410 result we found that uses the standard protocol
+  (official train/test split and toolkit)", not "state of the art".
 * **CST Anti-UAV, trained only on Anti-UAV410:** our detector never saw a CST frame and the tracker
   settings were tuned on Anti-UAV410 val only. (We avoid "zero-shot": the model was trained on thermal
   drone tracking, just not on CST.) The fairest comparison is the CST paper's own runs of SiamDT and
