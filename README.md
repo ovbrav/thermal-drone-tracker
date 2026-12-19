@@ -139,6 +139,33 @@ Detections are cached once per split (`tdt/detect.py`); the tracker and its thre
 * An "oracle" run (true boxes plus noise and clutter) separates tracker errors from detector errors.
 * Wording: "level with" the published number unless the result clearly beats it.
 
+## Reproduce
+
+One command reproduces both headline numbers with the public weights:
+
+```bash
+zsh scripts/reproduce.sh        # or: bash scripts/reproduce.sh
+```
+
+It downloads the detector weights from Hugging Face
+([ovbrav/thermal-drone-tracker](https://huggingface.co/ovbrav/thermal-drone-tracker), 136.5 MB, sha256
+`64a6758b64e7283481d149cc6006a8bc9e3bcd3a78b051ebebacb04611ffa4c4`, checked), fetches Anti-UAV410, CST
+Anti-UAV and the two official toolkits from the authors' own links if they are missing (the datasets
+can't be redistributed), runs the detector on both test sets into a fresh cache, runs the tracker with
+the frozen `configs/tracker_tuned.json`, re-scores both with the official toolkits' own code, and
+prints each number next to the expected 71.02 and 43.07 with PASS or DIFF.
+
+Checked on 2026-12-19 from a fresh clone, with the weights pulled from Hugging Face and no earlier
+detector output: PASS on both (71.02 and 43.07 from the official toolkits), and all 180 result files
+byte-identical to the original run, so MPS nondeterminism did not move anything here. That run took
+175 minutes with the GPU shared with another job.
+
+Needs Python with `requirements.txt` installed (set `PY=` to choose the interpreter). On an Apple M5
+Max it takes about 2.5 hours, nearly all of it the detector on 202K test frames (130K + 72K) at ~26
+frames/s on MPS, plus the dataset download the first time (~31 GB from Google Drive). Disk: ~33 GB for the
+unpacked datasets (~65 GB peak while unpacking with the archives kept; `KEEP_ARCHIVES=0` deletes them),
+under 1 GB for weights, caches and results (in `./repro`; `REPRO_DIR=` to move it).
+
 ## Run it
 
 ```bash
