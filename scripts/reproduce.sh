@@ -18,10 +18,7 @@ set -eu
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 D=${TDT_DATA:-$HOME/datasets/thermal-drone-tracker}
 WORK=${REPRO_DIR:-$REPO/repro}
-DEFAULT_PY="$HOME/Library/Mobile Documents/com~apple~CloudDocs/drone test /drone-detector/.venv-rfdetr/bin/python"
-if [ -z "${PY:-}" ]; then
-  if [ -x "$DEFAULT_PY" ]; then PY=$DEFAULT_PY; else PY=$(command -v python3); fi
-fi
+PY=${PY:-$(command -v python3)}
 HF_REPO=ovbrav/thermal-drone-tracker
 WEIGHTS_FILE=thermal-drone-tracker-rfdetr-large.pth
 WEIGHTS_SHA256=64a6758b64e7283481d149cc6006a8bc9e3bcd3a78b051ebebacb04611ffa4c4
@@ -36,13 +33,20 @@ step() { echo; echo "== $* ($(( ($(date +%s) - START) / 60 )) min in)"; }
 "$PY" -c "import rfdetr, cv2, numpy" 2>/dev/null || {
   echo "Python at $PY lacks the requirements: pip install -r requirements.txt, then rerun (or set PY=...)" >&2; exit 1; }
 
+for tool in zsh git unzip bsdtar; do
+  command -v $tool >/dev/null 2>&1 || {
+    echo "missing: $tool (Ubuntu: sudo apt-get install zsh git unzip libarchive-tools)" >&2; exit 1; }
+done
+
 step "1/6 weights from huggingface.co/$HF_REPO"
 W=$WORK/weights/$WEIGHTS_FILE
 if [ ! -f "$W" ]; then
   if command -v hf >/dev/null 2>&1; then
     hf download "$HF_REPO" "$WEIGHTS_FILE" --local-dir "$WORK/weights" >/dev/null
   else
-    curl -fL --retry 3 -o "$W.part" "https://huggingface.co/$HF_REPO/resolve/main/$WEIGHTS_FILE" && mv "$W.part" "$W"
+    curl -fL --retry 3 -o "$W.part" "https://huggingface.co/$HF_REPO/resolve/main/$WEIGHTS_FILE" || {
+      echo "could not download the weights from huggingface.co" >&2; exit 1; }
+    mv "$W.part" "$W"
   fi
 fi
 if command -v shasum >/dev/null 2>&1; then GOT=$(shasum -a 256 "$W" | cut -d' ' -f1); else GOT=$(sha256sum "$W" | cut -d' ' -f1); fi

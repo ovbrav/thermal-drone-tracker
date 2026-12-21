@@ -11,7 +11,8 @@
 #     --lr 1e-5 --lr-encoder 1.5e-5 --epochs 5 --patience 5 --skip-best 0" nohup zsh scripts/mac_queue.sh ... &
 set -u
 D=$HOME/datasets/thermal-drone-tracker
-PY=${PY:-"$HOME/Library/Mobile Documents/com~apple~CloudDocs/drone test /drone-detector/.venv-rfdetr/bin/python"}
+PY=${PY:-python3}; export PY   # a Python with requirements.txt installed
+"$PY" -c "import rfdetr" 2>/dev/null || { print "$PY has no rfdetr: set PY to a Python with requirements.txt installed" >&2; exit 1; }
 A410=$D/raw/AntiUAV410; CST=$D/raw/CST-AntiUAV
 NAME=${NAME:-a410_s10}; DATA=${DATA:-a410_s10}; COMPARE_RUN=${COMPARE_RUN:-}; TRAIN_ARGS=${TRAIN_ARGS:-}
 mkdir -p $D/_logs; LOG=$D/_logs/queue.log

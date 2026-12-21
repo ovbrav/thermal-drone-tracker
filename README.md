@@ -155,11 +155,16 @@ Detections are cached once per split (`tdt/detect.py`); the tracker and its thre
 
 ## Reproduce
 
-One command reproduces both headline numbers with the public weights:
+Python 3.12 or newer. One command reproduces both headline numbers with the public weights:
 
 ```bash
-zsh scripts/reproduce.sh        # or: bash scripts/reproduce.sh
+git clone https://github.com/ovbrav/thermal-drone-tracker && cd thermal-drone-tracker
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+bash scripts/reproduce.sh
 ```
+
+On Ubuntu, first run `sudo apt-get install zsh git unzip libarchive-tools` (macOS has them already).
 
 It downloads the detector weights from Hugging Face
 ([ovbrav/thermal-drone-tracker](https://huggingface.co/ovbrav/thermal-drone-tracker), 136.5 MB, sha256
@@ -174,7 +179,7 @@ detector output: PASS on both (71.02 and 43.07 from the official toolkits), and 
 byte-identical to the original run, so MPS nondeterminism did not move anything here. That run took
 175 minutes with the GPU shared with another job.
 
-Needs Python with `requirements.txt` installed (set `PY=` to choose the interpreter). On an Apple M5
+It uses the active `python3` (set `PY=` to choose another) and has only been run end to end on a Mac. On an Apple M5
 Max it takes about 2.5 hours, nearly all of it the detector on 202K test frames (130K + 72K) at ~26
 frames/s on MPS, plus the dataset download the first time (~31 GB from Google Drive). Disk: ~33 GB for the
 unpacked datasets (~65 GB peak while unpacking with the archives kept; `KEEP_ARCHIVES=0` deletes them),
@@ -183,9 +188,15 @@ under 1 GB for weights, caches and results (in `./repro`; `REPRO_DIR=` to move i
 ## Run it
 
 ```bash
-python -m pytest -q tests                                # smoke tests, fake data, no GPU
-zsh scripts/download.sh                                  # datasets + official toolkits (Mac)
-nohup zsh scripts/mac_queue.sh &                         # convert, train, detect, tune, test once
+pip install -r requirements-ci.txt                       # enough for the tests: no torch, no GPU
+python -m pytest -q tests                                # smoke tests on fake data, a few seconds
+```
+
+Training from scratch (Mac only; needs `requirements.txt`, the datasets and about a day of GPU time):
+
+```bash
+zsh scripts/download.sh                                  # datasets + official toolkits
+SKIP_WAIT=1 nohup zsh scripts/mac_queue.sh &             # convert, train, detect, tune, test once
 ```
 
 ## Data and licences

@@ -4,7 +4,7 @@
 set -eu
 RES=${1:?results dir with <sequence>.txt files}; RES=${RES:A}; SPLIT=${2:-test}   # absolute: we cd below
 D=${TDT_DATA:-$HOME/datasets/thermal-drone-tracker}
-PY=${PY:-"$HOME/Library/Mobile Documents/com~apple~CloudDocs/drone test /drone-detector/.venv-rfdetr/bin/python"}
+PY=${PY:-python3}
 cd $D/_toolkits/Anti-UAV410
 "$PY" -c "import shapely, matplotlib, wget" 2>/dev/null || "$PY" -m pip -q install shapely matplotlib wget 2>/dev/null \
   || uv pip install -q --python "$PY" shapely matplotlib wget
