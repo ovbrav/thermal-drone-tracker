@@ -10,6 +10,7 @@ results/*
 !results/README.md
 !results/baselines/
 !results/summary/
+!results/paper-checks/
 _toolkits/
 cpp/build*/
 repro/

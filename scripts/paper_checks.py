@@ -141,7 +141,7 @@ def cmd_overlap(a) -> dict:
         flat = np.argsort(d, axis=None)[:10]
         best += [(int(d.flat[k]), i + int(k // d.shape[1]), int(k % d.shape[1])) for k in flat]
     best = sorted(best)[:10]
-    name = lambda p: str(p.relative_to(D))  # noqa: E731
+    name = lambda p: str(p.relative_to(D))
     return {
         "check": "pHash near-duplicates, every 10th CST Anti-UAV test frame vs Anti-UAV410 train images",
         "hash": "imagehash.phash algorithm: 32x32 grey (Lanczos), 2-D DCT-II, 8x8 low band, bit = above median",

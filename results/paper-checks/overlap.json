@@ -1,0 +1,68 @@
+{
+ "check": "pHash near-duplicates, every 10th CST Anti-UAV test frame vs Anti-UAV410 train images",
+ "hash": "imagehash.phash algorithm: 32x32 grey (Lanczos), 2-D DCT-II, 8x8 low band, bit = above median",
+ "train_images": 21174,
+ "cst_test_frames_hashed": 7232,
+ "pairs_compared": 153130368,
+ "pairs_within_hamming_6": 0,
+ "cst_frames_with_a_match_within_6": 0,
+ "closest_10": [
+  {
+   "hamming": 12,
+   "cst_test_frame": "raw/CST-AntiUAV/test/building_74/000481.jpg",
+   "a410_train_image": "coco/a410_s10/train/new38_train-new__000411.jpg"
+  },
+  {
+   "hamming": 12,
+   "cst_test_frame": "raw/CST-AntiUAV/test/building_74/000481.jpg",
+   "a410_train_image": "coco/a410_s10/train/new38_train-new__000421.jpg"
+  },
+  {
+   "hamming": 12,
+   "cst_test_frame": "raw/CST-AntiUAV/test/building_74/000501.jpg",
+   "a410_train_image": "coco/a410_s10/train/new38_train-new__000391.jpg"
+  },
+  {
+   "hamming": 12,
+   "cst_test_frame": "raw/CST-AntiUAV/test/building_74/000501.jpg",
+   "a410_train_image": "coco/a410_s10/train/new38_train-new__000401.jpg"
+  },
+  {
+   "hamming": 12,
+   "cst_test_frame": "raw/CST-AntiUAV/test/building_74/000511.jpg",
+   "a410_train_image": "coco/a410_s10/train/new38_train-new__000401.jpg"
+  },
+  {
+   "hamming": 12,
+   "cst_test_frame": "raw/CST-AntiUAV/test/building_74/000511.jpg",
+   "a410_train_image": "coco/a410_s10/train/new38_train-new__000411.jpg"
+  },
+  {
+   "hamming": 12,
+   "cst_test_frame": "raw/CST-AntiUAV/test/building_74/000511.jpg",
+   "a410_train_image": "coco/a410_s10/train/new38_train-new__000421.jpg"
+  },
+  {
+   "hamming": 12,
+   "cst_test_frame": "raw/CST-AntiUAV/test/building_74/000521.jpg",
+   "a410_train_image": "coco/a410_s10/train/new38_train-new__000381.jpg"
+  },
+  {
+   "hamming": 12,
+   "cst_test_frame": "raw/CST-AntiUAV/test/building_74/000521.jpg",
+   "a410_train_image": "coco/a410_s10/train/new38_train-new__000411.jpg"
+  },
+  {
+   "hamming": 12,
+   "cst_test_frame": "raw/CST-AntiUAV/test/building_74/000541.jpg",
+   "a410_train_image": "coco/a410_s10/train/new38_train-new__000381.jpg"
+  }
+ ],
+ "seconds": 38.7,
+ "sanity": {
+  "same_image_resaved_png": 0,
+  "train_frames_10_apart_same_sequence_median_hamming": 4,
+  "unrelated_train_pairs_median_hamming": 26,
+  "note": "first 300 train images; a near-duplicate would fall within 6"
+ }
+}

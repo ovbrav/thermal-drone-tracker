@@ -1,0 +1,57 @@
+{
+ "check": "presence forced on: present = 0, coast unlimited, every other setting frozen",
+ "config": "configs/tracker_tuned.json",
+ "overrides": {
+  "present": 0.0,
+  "coast": "1e9"
+ },
+ "cache": "a410_s10_ft",
+ "AntiUAV410": {
+  "result_files": "/Users/ai/datasets/thermal-drone-tracker/runs/paper_checks/presence_on/AntiUAV410/test",
+  "variant": "antiuav410",
+  "presence_on": {
+   "mSA_ours_code": 70.17235532787403,
+   "mean_iou_visible": 71.47089410886201,
+   "sequences_with_visible_frames": 120,
+   "absent_no_box_fraction": 0.0,
+   "sequences_with_absent_frames": 31,
+   "frames_without_box": 0
+  },
+  "frozen": {
+   "mSA_ours_code": 71.02054845804716,
+   "mean_iou_visible": 70.9382072627638,
+   "sequences_with_visible_frames": 120,
+   "absent_no_box_fraction": 53.97829145658114,
+   "sequences_with_absent_frames": 31
+  },
+  "official_toolkit_mSA": {
+   "presence_on": 70.17,
+   "frozen": 71.02,
+   "scored_with": "scripts/verify_official.sh (untouched Anti-UAV410 toolkit)"
+  }
+ },
+ "CST-AntiUAV": {
+  "result_files": "/Users/ai/datasets/thermal-drone-tracker/runs/paper_checks/presence_on/CST-AntiUAV/test",
+  "variant": "cst",
+  "presence_on": {
+   "mSA_ours_code": 33.41077736036014,
+   "mean_iou_visible": 38.62245639525854,
+   "sequences_with_visible_frames": 60,
+   "absent_no_box_fraction": 0.0,
+   "sequences_with_absent_frames": 49,
+   "frames_without_box": 0
+  },
+  "frozen": {
+   "mSA_ours_code": 43.069903133973575,
+   "mean_iou_visible": 36.48853726650652,
+   "sequences_with_visible_frames": 60,
+   "absent_no_box_fraction": 76.43279323831605,
+   "sequences_with_absent_frames": 49
+  },
+  "official_toolkit_mSA": {
+   "presence_on": 33.41,
+   "frozen": 43.07,
+   "scored_with": "untouched CST toolkit, ExperimentCSTAntiUAV.eval, as in scripts/reproduce.sh"
+  }
+ }
+}
