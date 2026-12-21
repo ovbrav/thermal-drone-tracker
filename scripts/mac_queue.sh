@@ -93,7 +93,7 @@ if [[ ! -d $CST/test && -f $CST/CST-AntiUAV.zip ]]; then
   fi
 fi
 if [[ -d $CST/test ]]; then
-  log "CST zero-shot"; caffeinate -i "$PY" -m tdt.detect --root $CST --split test --weights $W --name $USE >> $D/_logs/detect.log 2>&1
+  log "CST, no CST training"; caffeinate -i "$PY" -m tdt.detect --root $CST --split test --weights $W --name $USE >> $D/_logs/detect.log 2>&1
   "$PY" -m tdt.run --root $CST --split test --cache $USE --config configs/tracker_tuned.json >> $LOG 2>&1
 fi
 log "QUEUE DONE"

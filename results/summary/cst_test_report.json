@@ -149,5 +149,5 @@
   }
  },
  "official_cst_toolkit_mSA": 43.07,
- "setting": "zero-shot: detector trained on Anti-UAV410 only, tracker settings tuned on Anti-UAV410 val only; no CST data used"
+ "setting": "no CST training: detector trained on Anti-UAV410 only, tracker settings tuned on Anti-UAV410 val only; no CST data used"
 }

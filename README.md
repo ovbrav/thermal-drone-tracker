@@ -14,15 +14,29 @@ Anti-UAV410 and CST Anti-UAV test sets, against published trackers re-scored wit
 | **Anti-UAV410 test** (120 videos) | **71.02 mSA** | SiamDT 68.19 (67.69 in its paper) |
 | **CST Anti-UAV test** (60 videos), trained only on Anti-UAV410 | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84 trained on CST; about 31 when trained on Anti-UAV410 only, as we were |
 
+**Read these with the numbers:**
+
+* **One training run.** Resampling the 120 test videos gives 71.02 a 95% interval of [68.4, 73.4]. That contains
+  the best published result we found (MCATrack, 69.18), so ours is higher but not clearly separated from it. The
+  gap to SiamDT can be tested video by video: +2.83 [1.51, 4.21]. CST is 43.07 [39.5, 46.6].
+* **Part of the score is for saying "absent".** The metric gives credit for drawing no box when the drone is gone,
+  and SiamDT always draws one. If our tracker is forced to draw a box on every frame, Anti-UAV410 falls from 71.02
+  to 70.17 and CST from 43.07 to 33.41. On CST, 33.41 is still above trackers trained on Anti-UAV410 only (31.0)
+  but **below** the ones trained on CST (35.92, 35.84). So the lead over CST-trained trackers comes from knowing
+  when the drone is gone, not from locating it better. On Anti-UAV410, about half of the 2.83 points is absent-frame
+  credit, and the evidence that we also locate the drone better is weaker (+1.49 IoU on visible frames
+  [0.37, 2.64], Wilcoxon p = 0.09). Files: `results/paper-checks/`, run after the main results were fixed.
+
 Both of our numbers come from the official toolkits' own scoring code, run on our result files
 (`scripts/verify_official.sh` for Anti-UAV410, the CST toolkit's sequence-level `eval()` for CST);
 our own metric code agrees to the last digit. mSA here is the toolkits' state accuracy (SA), averaged
 over sequences; papers usually just call it SA. Training data: the Anti-UAV410 train split only
-(detector started from the public COCO-pretrained RF-DETR checkpoint), no other drone data.
+(detector started from the public RF-DETR checkpoint: DINOv2 backbone, Objects365 and COCO), no other
+drone data.
 
 * **Anti-UAV410:** 2.83 points above SiamDT, the published tracker we re-scored. SiamDT's released
   result files score 68.19 against the current test labels, not the 67.69 in its paper, so we compare
-  against 68.19. A literature search (Dec 2026, not exhaustive) found newer trackers reporting state
+  against 68.19. A literature search (21 Dec 2026, not exhaustive) found newer trackers reporting state
   accuracy on Anti-UAV410 up to 69.18 (MCATrack, ICCV 2025, "Tracking Tiny Drones against Clutter",
   Table 4); others reported 69.1 (DAFTrack, Remote Sensing, Dec 2026), 69.1 (FSTC-DiMP), 68.81
   (DLST, CVPR Workshops 2025), 68.58 (Enhanced-SiamDT), 67.03 (SiamDiff) and 66.3 (UAUTrack). Those
@@ -39,7 +53,7 @@ over sequences; papers usually just call it SA. Training data: the Anti-UAV410 t
   settings were tuned on Anti-UAV410 val only. (We avoid "zero-shot": the model was trained on thermal
   drone tracking, just not on CST.) The fairest comparison is the CST paper's own runs of SiamDT and
   GlobalTrack trained on Anti-UAV410 only, which score 30.95 and 30.96 (its Table 4). The versions
-  trained on CST score 35.92 and 35.84, and those reproduce exactly from the released result files
+  trained on CST score 35.84 (SiamDT) and 35.92 (GlobalTrack), and those reproduce exactly from the released result files
   (`results/baselines/cst_test.json`).
 
 **Anti-UAV410 test by attribute** (number of videos in brackets; from `docs/results_a410.md`). We are
@@ -85,7 +99,7 @@ under a camera's on-screen overlay).
 
 **How these numbers were made:**
 
-1. RF-DETR Large (COCO weights) trained on Anti-UAV410 train for 6 epochs (learning rate 1e-4), stopped
+1. RF-DETR Large (public pretrained weights) trained on Anti-UAV410 train for 6 epochs (learning rate 1e-4), stopped
    when val accuracy levelled off (best val box mAP50-95 0.523), then fine-tuned for 5 epochs at a
    tenth of the learning rate from the best epoch. The queue kept whichever model scored higher on
    val: the fine-tuned one, 0.5235 vs 0.5229 (a tie in practice).
