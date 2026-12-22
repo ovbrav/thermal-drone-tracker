@@ -11,7 +11,7 @@ Anti-UAV410 and CST Anti-UAV test sets, against published trackers re-scored wit
 
 | Test set | Ours | Published baseline, re-scored by us with the official code |
 |---|---|---|
-| **Anti-UAV410 test** (120 videos) | **71.02 mSA** | SiamDT 68.19 (67.69 in its paper) |
+| **Anti-UAV410 test** (120 videos) | **71.02 mSA** | SiamDT 68.19 (67.69 as retrained by the CST Anti-UAV authors) |
 | **CST Anti-UAV test** (60 videos), trained only on Anti-UAV410 | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84 trained on CST; about 31 when trained on Anti-UAV410 only, as we were |
 
 **Read these with the numbers:**
@@ -35,16 +35,18 @@ over sequences; papers usually just call it SA. Training data: the Anti-UAV410 t
 drone data.
 
 * **Anti-UAV410:** 2.83 points above SiamDT, the published tracker we re-scored. SiamDT's released
-  result files score 68.19 against the current test labels, not the 67.69 in its paper, so we compare
-  against 68.19. A literature search (21 Dec 2026, not exhaustive) found newer trackers reporting state
+  result files score 68.19 against the current test labels, the figure MCATrack's table also prints. The
+  CST Anti-UAV authors retrained SiamDT and got 67.69; we compare against the higher 68.19. A literature
+  search (22 Dec 2026, not exhaustive; MTV, IEEE TCSVT 2026, could not be read) found newer trackers reporting state
   accuracy on Anti-UAV410 up to 69.18 (MCATrack, ICCV 2025, "Tracking Tiny Drones against Clutter",
-  Table 4); others reported 69.1 (DAFTrack, Remote Sensing, Dec 2026), 69.1 (FSTC-DiMP), 68.81
+  Table 4); others reported 69.06 (DAFTrack, Remote Sensing, Dec 2026), 69.1 (FSTC-DiMP), 68.81
   (DLST, CVPR Workshops 2025), 68.58 (Enhanced-SiamDT), 67.03 (SiamDiff) and 66.3 (UAUTrack). Those
   are as published: their result files are not released, so we could not re-score them. Our 71.02 is
   1.84 above the highest of them. One paper does print a higher number: SiamDFF (Fang et al., arXiv
   2512.04581, listed as accepted by IEEE Transactions on Multimedia) reports 0.721 mSA on "UAV410" in
-  its supplementary Table VIII. That table does not say which split was used, how the baselines were
-  trained, or how mSA was computed, and its baselines score far below their standard-protocol numbers
+  its supplementary Table VIII. It cites the earlier Anti-UAV dataset paper for "UAV410", describes
+  training on ten other infrared sequences, and does not say which split was used, how the baselines were
+  trained for that table, or how mSA was computed, and its baselines score far below their standard-protocol numbers
   (GlobalTrack 60.1 there vs 66.3-66.45 in the Anti-UAV410, UAUTrack and MCATrack papers; ROMTrack
   30.9 vs 55.7). So we cannot tell whether 72.1 is comparable, and we do not claim to beat it. Our
   wording: "above every published Anti-UAV410 result we found that uses the standard protocol

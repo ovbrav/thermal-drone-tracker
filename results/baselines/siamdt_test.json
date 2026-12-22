@@ -3,8 +3,8 @@
  "split": "test",
  "sequences": 120,
  "mSA_official_toolkit": 68.19,
- "mSA_published_paper": 67.69,
- "note": "Released SiamDT result files re-scored with the untouched Anti-UAV410 toolkit (experiments.ExperimentAntiUAV410.eval and the standalone Evaluation_for_SA.py both give 68.19) against the current test labels; 0.50 above the paper's 67.69. tdt.metrics.state_accuracy matches the toolkit to 0.0 on every sequence.",
+ "mSA_retrained_by_cst_authors": 67.69,
+ "note": "Released SiamDT result files re-scored with the untouched Anti-UAV410 toolkit (experiments.ExperimentAntiUAV410.eval and the standalone Evaluation_for_SA.py both give 68.19) against the current test labels; 0.50 above the 67.69 the CST Anti-UAV authors report for their own retrained SiamDT (their Table 3). tdt.metrics.state_accuracy matches the toolkit to 0.0 on every sequence.",
  "result_format": "one .txt per sequence, JSON {\"res\": [[x,y,w,h], ...]} (toolkit mode 1, xywh); empty list = absent",
  "scored_with": "toolkit eval() per sequence; per-attribute mSA = mean SA over sequences flagged in annos/test/att (TC, OV, SV, FM, OC, DBC, TS, SS, MS, NS)",
  "per_attribute": {
