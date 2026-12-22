@@ -1,7 +1,7 @@
 """Track a whole split from cached detections, write toolkit-format results, and score them.
 
     python -m tdt.run --root ~/datasets/AntiUAV410 --split val  --cache a410_s10 --config configs/tracker_tuned.json
-    python -m tdt.run --root ~/datasets/CST-AntiUAV --split test --cache a410_s10 --config ...   # zero-shot
+    python -m tdt.run --root ~/datasets/CST-AntiUAV --split test --cache a410_s10 --config ...   # no CST training
 
 Writes results/<cache>/<dataset>/<split>/<tag>/<sequence>.txt (JSON {"res": [...]}, the form both official
 toolkits read) and report.json next to them:

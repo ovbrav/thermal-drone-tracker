@@ -44,10 +44,12 @@ brew install cmake opencv nlohmann-json
 sudo apt-get install cmake libopencv-dev nlohmann-json3-dev
 
 # ONNX Runtime: use Microsoft's release build (see "Which ONNX Runtime" below)
-curl -LO https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-osx-arm64-1.32.0.tgz
-tar xzf onnxruntime-osx-arm64-1.32.0.tgz
+ORT=onnxruntime-osx-arm64-1.32.0        # Linux x86-64: ORT=onnxruntime-linux-x64-1.32.0
+curl -LO https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/$ORT.tgz
+tar xzf $ORT.tgz
 
-cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release -DONNXRUNTIME_ROOT=$PWD/onnxruntime-osx-arm64-1.32.0
+# from the repository root
+cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release -DONNXRUNTIME_ROOT=$PWD/$ORT
 cmake --build cpp/build -j 6
 ctest --test-dir cpp/build
 ```
@@ -56,9 +58,17 @@ Without ONNX Runtime the build still produces the tracker core, the tests and `t
 
 ## Export the detector
 
+Needs Python 3.12+ with the main `requirements.txt` plus the ONNX packages, and the public weights:
+
+```bash
+pip install -r requirements.txt "rfdetr[onnx]==1.13.1" onnxruntime
+curl -L --create-dirs -o models/thermal-drone-tracker-rfdetr-large.pth \
+  https://huggingface.co/ovbrav/thermal-drone-tracker/resolve/main/thermal-drone-tracker-rfdetr-large.pth
+```
+
 ```python
 import rfdetr
-m = rfdetr.RFDETRLarge(pretrain_weights="models/a410_s10_ft-rfdetr-large.pth", resolution=896,
+m = rfdetr.RFDETRLarge(pretrain_weights="models/thermal-drone-tracker-rfdetr-large.pth", resolution=896,
                        num_classes=1, device="cpu")
 m.export(output_dir="onnx", opset_version=17)                      # 896 x 896, 126 MB
 m.export(output_dir="onnx672", opset_version=17, shape=(672, 672))  # faster, slightly less accurate
@@ -71,7 +81,7 @@ the square input, with no letterbox, then applies ImageNet mean/std. Postprocess
 model, so the 672 model needs no code change.
 
 INT8 (dynamic quantization, 44 MB):
-`python -c "from onnxruntime.quantization import quantize_dynamic as q, QuantType as T; q('rfdetr-large.onnx', 'rfdetr-large-int8.onnx', weight_type=T.QInt8)"`
+`python -c "from onnxruntime.quantization import quantize_dynamic as q, QuantType as T; q('onnx/rfdetr-large.onnx', 'onnx/rfdetr-large-int8.onnx', weight_type=T.QInt8)"`
 
 ## Run
 
@@ -79,6 +89,11 @@ INT8 (dynamic quantization, 44 MB):
 # whole split, or a spread-out subset (--stride 9 = every 9th sequence)
 cpp/build/tdt_track --model onnx/rfdetr-large.onnx --split-dir ~/datasets/AntiUAV410/val --stride 9 \
     --config configs/tracker_tuned.json --threads 6 --out results/cpp/val --save-tdc results/cpp/val_tdc
+
+# the Python pipeline's detections on the same split (slow without a GPU); CACHE_DIR below is
+# caches/py/AntiUAV410/val
+python -m tdt.detect --root ~/datasets/AntiUAV410 --split val --name py --out caches \
+    --weights models/thermal-drone-tracker-rfdetr-large.pth
 
 # score it against the Python pipeline on the same sequences
 python cpp/scripts/compare_e2e.py --root ~/datasets/AntiUAV410 --split val --cpp-results results/cpp/val \

@@ -14,3 +14,6 @@ results/*
 _toolkits/
 cpp/build*/
 repro/
+/onnx*/
+/models/
+/caches/

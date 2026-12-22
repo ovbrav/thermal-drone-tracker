@@ -1,7 +1,9 @@
 # Plan
 
+> **Historical.** This is the plan from before training started. The results are in the [README](../README.md).
+
 Goal: level with SiamDT's 67.69 mSA on the Anti-UAV410 test set, with an honest failure analysis, a
-zero-shot CST Anti-UAV score, and a 15-second demo. Estimates below are guesses until the 1-epoch probe
+CST Anti-UAV score with no CST training, and a 15-second demo. Estimates below are guesses until the 1-epoch probe
 measures real speed.
 
 ## Week 1

@@ -10,9 +10,11 @@
 # KEEP_ARCHIVES=0 to delete each archive once its unpacked files check out (then ~10 + ~24 GB).
 set -eu
 D=${TDT_DATA:-$HOME/datasets/thermal-drone-tracker}
-PY=${PY:-"$HOME/Library/Mobile Documents/com~apple~CloudDocs/drone test /drone-detector/.venv-rfdetr/bin/python"}
-[[ -x $PY ]] || PY=$(command -v python3)
+PY=${PY:-python3}
 KEEP_ARCHIVES=${KEEP_ARCHIVES:-1}
+for tool in git unzip bsdtar; do
+  command -v $tool >/dev/null || { print "missing: $tool (Ubuntu: sudo apt-get install git unzip libarchive-tools)" >&2; exit 1; }
+done
 mkdir -p $D/raw $D/_toolkits
 what=${1:-all}
 need_gdown() {  # uv-made venvs have no pip: fall back to uv pip.
