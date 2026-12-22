@@ -233,8 +233,8 @@
   "Defaults/KCF": 26.64,
   "Defaults/CFNet": 25.79,
   "Defaults/Staple": 24.25,
-  "Trained_with_antiuav410/GlobalTrack": 1.18,
-  "Defaults/GlobalTrack": 1.11
+  "Trained_with_antiuav410/GlobalTrack": 65.75,
+  "Defaults/GlobalTrack": 58.82
  },
- "other_trackers_note": "Same toolkit scoring; text-format files read as x,y,w,h like Evaluation_for_SA.py mode 1. Defaults/MDNet has 1 sequence one frame short (toolkit zip() drops it). SwinTrack-Base/Tiny ship no per-sequence test files, so not scored."
+ "other_trackers_note": "Same toolkit scoring; text-format files read as x,y,w,h like Evaluation_for_SA.py mode 1, except both GlobalTrack sets, whose files hold x1,y1,x2,y2 (corrected 2026-12-22; read as x,y,w,h they scored 1.18 and 1.11). Defaults/MDNet has 1 sequence one frame short (toolkit zip() drops it). SwinTrack-Base/Tiny ship no per-sequence test files, so not scored."
 }
