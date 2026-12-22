@@ -1,0 +1,774 @@
+{
+ "note": "Every tracker folder (text or JSON result files) under raw/a410_tracking_results/tracking_results/{Defaults,\nTrained_with_antiuav410} is scored on the 120 test sequences with the untouched official toolkit\n(ExperimentAntiUAV410.eval) twice: rows read as x,y,w,h (toolkit mode 1, how siamdt_test.json read them) and\nrows read as x1,y1,x2,y2 (converted to x,y,w,h). The format is called x1y1x2y2 when every row with a box\nhas x2 > x1 and y2 > y1 and that reading scores higher; results/baselines/siamdt_test.json is not changed.",
+ "siam_rcnn_trained_with_antiuav410": "no Siam R-CNN folder under Trained_with_antiuav410; only Defaults/SiamRCNN",
+ "misread": [
+  "Defaults/GlobalTrack",
+  "Trained_with_antiuav410/GlobalTrack"
+ ],
+ "trackers": {
+  "Defaults/ARCF": {
+   "scored": true,
+   "files_from": "Defaults/ARCF",
+   "format": "xywh",
+   "mSA_read_as_xywh": 34.21,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 34.21,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0001,
+   "in_siamdt_test_json": 34.21,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/ARTrack": {
+   "scored": true,
+   "files_from": "Defaults/ARTrack/artrack_seq_256_full",
+   "format": "xywh",
+   "mSA_read_as_xywh": 48.5,
+   "mSA_read_as_x1y1x2y2": 0.06,
+   "mSA_right_format": 48.5,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0791,
+   "in_siamdt_test_json": 48.5,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/ASRCF": {
+   "scored": true,
+   "files_from": "Defaults/ASRCF",
+   "format": "xywh",
+   "mSA_read_as_xywh": 40.11,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 40.11,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0015,
+   "in_siamdt_test_json": 40.11,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/ATOM": {
+   "scored": true,
+   "files_from": "Defaults/ATOM",
+   "format": "xywh",
+   "mSA_read_as_xywh": 46.4,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 46.4,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0132,
+   "in_siamdt_test_json": 46.4,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/AiATrack": {
+   "scored": true,
+   "files_from": "Defaults/AiATrack/baseline",
+   "format": "xywh",
+   "mSA_read_as_xywh": 53.91,
+   "mSA_read_as_x1y1x2y2": 0.01,
+   "mSA_right_format": 53.91,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0237,
+   "in_siamdt_test_json": 53.91,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/AutoTrack": {
+   "scored": true,
+   "files_from": "Defaults/AutoTrack",
+   "format": "xywh",
+   "mSA_read_as_xywh": 35.42,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 35.42,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0003,
+   "in_siamdt_test_json": 35.42,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/BACF": {
+   "scored": true,
+   "files_from": "Defaults/BACF",
+   "format": "xywh",
+   "mSA_read_as_xywh": 35.01,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 35.01,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0022,
+   "in_siamdt_test_json": 35.01,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/CFNet": {
+   "scored": true,
+   "files_from": "Defaults/CFNet",
+   "format": "xywh",
+   "mSA_read_as_xywh": 25.79,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 25.79,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0394,
+   "in_siamdt_test_json": 25.79,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/CSRDCF": {
+   "scored": true,
+   "files_from": "Defaults/CSRDCF",
+   "format": "xywh",
+   "mSA_read_as_xywh": 28.59,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 28.59,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0027,
+   "in_siamdt_test_json": 28.59,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/DSST": {
+   "scored": true,
+   "files_from": "Defaults/DSST",
+   "format": "xywh",
+   "mSA_read_as_xywh": 29.09,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 29.09,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0079,
+   "in_siamdt_test_json": 29.09,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/DaSiamRPN": {
+   "scored": true,
+   "files_from": "Defaults/DaSiamRPN",
+   "format": "xywh",
+   "mSA_read_as_xywh": 36.69,
+   "mSA_read_as_x1y1x2y2": 0.03,
+   "mSA_right_format": 36.69,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0246,
+   "in_siamdt_test_json": 36.69,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/DiMP": {
+   "scored": true,
+   "files_from": "Defaults/DiMP",
+   "format": "xywh",
+   "mSA_read_as_xywh": 46.54,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 46.54,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0005,
+   "in_siamdt_test_json": 46.54,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/DropTrack": {
+   "scored": true,
+   "files_from": "Defaults/DropTrack/ostrack/vitb_384_mae_ce_32x4_got10k_ep100",
+   "format": "xywh",
+   "mSA_read_as_xywh": 52.99,
+   "mSA_read_as_x1y1x2y2": 0.03,
+   "mSA_right_format": 52.99,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0489,
+   "in_siamdt_test_json": 52.99,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/ECO": {
+   "scored": true,
+   "files_from": "Defaults/ECO",
+   "format": "xywh",
+   "mSA_read_as_xywh": 42.88,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 42.88,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0101,
+   "in_siamdt_test_json": 42.88,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/GRM": {
+   "scored": true,
+   "files_from": "Defaults/GRM/vitb_256_ep300",
+   "format": "xywh",
+   "mSA_read_as_xywh": 42.25,
+   "mSA_read_as_x1y1x2y2": 0.14,
+   "mSA_right_format": 42.25,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.1431,
+   "in_siamdt_test_json": 42.25,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/GlobalTrack": {
+   "scored": true,
+   "files_from": "Defaults/GlobalTrack",
+   "format": "x1y1x2y2",
+   "mSA_read_as_xywh": 1.11,
+   "mSA_read_as_x1y1x2y2": 58.82,
+   "mSA_right_format": 58.82,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 1.0,
+   "in_siamdt_test_json": 1.11,
+   "misread_in_siamdt_test_json": true
+  },
+  "Defaults/HiFT": {
+   "scored": true,
+   "files_from": "Defaults/HiFT",
+   "format": "xywh",
+   "mSA_read_as_xywh": 33.84,
+   "mSA_read_as_x1y1x2y2": 0.24,
+   "mSA_right_format": 33.84,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.2704,
+   "in_siamdt_test_json": 33.84,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/JointNLT": {
+   "scored": true,
+   "files_from": "Defaults/JointNLT/swin_b_ep300",
+   "format": "xywh",
+   "mSA_read_as_xywh": 48.92,
+   "mSA_read_as_x1y1x2y2": 0.02,
+   "mSA_right_format": 48.92,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0314,
+   "in_siamdt_test_json": 48.92,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/KCF": {
+   "scored": true,
+   "files_from": "Defaults/KCF",
+   "format": "xywh",
+   "mSA_read_as_xywh": 26.64,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 26.64,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0,
+   "in_siamdt_test_json": 26.64,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/KYS": {
+   "scored": true,
+   "files_from": "Defaults/KYS",
+   "format": "xywh",
+   "mSA_read_as_xywh": 44.7,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 44.7,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0183,
+   "in_siamdt_test_json": 44.7,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/KeepTrack": {
+   "scored": true,
+   "files_from": "Defaults/KeepTrack",
+   "format": "xywh",
+   "mSA_read_as_xywh": 55.97,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 55.97,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0,
+   "in_siamdt_test_json": 55.97,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/MDNet": {
+   "scored": true,
+   "files_from": "Defaults/MDNet",
+   "format": "xywh",
+   "mSA_read_as_xywh": 38.69,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 38.69,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0004,
+   "in_siamdt_test_json": 38.69,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/MixformerV2": {
+   "scored": true,
+   "files_from": "Defaults/MixformerV2/mixformer2_vit_online/224_depth4_mlp1_score",
+   "format": "xywh",
+   "mSA_read_as_xywh": 46.95,
+   "mSA_read_as_x1y1x2y2": 0.02,
+   "mSA_right_format": 46.95,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0506,
+   "in_siamdt_test_json": 55.22,
+   "misread_in_siamdt_test_json": false,
+   "complete_variant_folders": [
+    "Defaults/MixformerV2/mixformer2_vit_online/224_depth4_mlp1_score",
+    "Defaults/MixformerV2/mixformer2_vit_online/288_depth8_score"
+   ],
+   "differs_from_siamdt_test_json": "same x,y,w,h reading; this script scored the first complete variant folder (files_from), siamdt_test.json scored a different one of complete_variant_folders"
+  },
+  "Defaults/OSTrack": {
+   "scored": true,
+   "files_from": "Defaults/OSTrack/vitb_256_mae_ce_32x4_ep300",
+   "format": "xywh",
+   "mSA_read_as_xywh": 43.75,
+   "mSA_read_as_x1y1x2y2": 0.16,
+   "mSA_right_format": 43.75,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.142,
+   "in_siamdt_test_json": 53.53,
+   "misread_in_siamdt_test_json": false,
+   "complete_variant_folders": [
+    "Defaults/OSTrack/vitb_256_mae_ce_32x4_ep300",
+    "Defaults/OSTrack/vitb_384_mae_ce_32x4_ep300"
+   ],
+   "differs_from_siamdt_test_json": "same x,y,w,h reading; this script scored the first complete variant folder (files_from), siamdt_test.json scored a different one of complete_variant_folders"
+  },
+  "Defaults/PrDiMP": {
+   "scored": true,
+   "files_from": "Defaults/PrDiMP",
+   "format": "xywh",
+   "mSA_read_as_xywh": 51.87,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 51.87,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0068,
+   "in_siamdt_test_json": 51.87,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/ROAM": {
+   "scored": true,
+   "files_from": "Defaults/ROAM",
+   "format": "xywh",
+   "mSA_read_as_xywh": 42.41,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 42.41,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0066,
+   "in_siamdt_test_json": 42.41,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/ROMTrack": {
+   "scored": true,
+   "files_from": "Defaults/ROMTrack/baseline_384_stage2",
+   "format": "xywh",
+   "mSA_read_as_xywh": 54.37,
+   "mSA_read_as_x1y1x2y2": 0.02,
+   "mSA_right_format": 54.37,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0406,
+   "in_siamdt_test_json": 48.13,
+   "misread_in_siamdt_test_json": false,
+   "complete_variant_folders": [
+    "Defaults/ROMTrack/baseline_384_stage2",
+    "Defaults/ROMTrack/baseline_stage2"
+   ],
+   "differs_from_siamdt_test_json": "same x,y,w,h reading; this script scored the first complete variant folder (files_from), siamdt_test.json scored a different one of complete_variant_folders"
+  },
+  "Defaults/RTS": {
+   "scored": true,
+   "files_from": "Defaults/RTS/rts50",
+   "format": "xywh",
+   "mSA_read_as_xywh": 54.68,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 54.68,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0,
+   "in_siamdt_test_json": 54.68,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/SLT_TransT": {
+   "scored": true,
+   "files_from": "Defaults/SLT_TransT",
+   "format": "xywh",
+   "mSA_read_as_xywh": 50.9,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 50.9,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0028,
+   "in_siamdt_test_json": 50.9,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/SRDCF": {
+   "scored": true,
+   "files_from": "Defaults/SRDCF",
+   "format": "xywh",
+   "mSA_read_as_xywh": 35.17,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 35.17,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0026,
+   "in_siamdt_test_json": 35.17,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/STMTrack": {
+   "scored": true,
+   "files_from": "Defaults/STMTrack",
+   "format": "xywh",
+   "mSA_read_as_xywh": 38.98,
+   "mSA_read_as_x1y1x2y2": 0.07,
+   "mSA_right_format": 38.98,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0846,
+   "in_siamdt_test_json": 38.98,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/STRCF": {
+   "scored": true,
+   "files_from": "Defaults/STRCF",
+   "format": "xywh",
+   "mSA_read_as_xywh": 42.9,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 42.9,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0,
+   "in_siamdt_test_json": 42.9,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/SeqTrack": {
+   "scored": true,
+   "files_from": "Defaults/SeqTrack/seqtrack_b256",
+   "format": "xywh",
+   "mSA_read_as_xywh": 52.87,
+   "mSA_read_as_x1y1x2y2": 0.02,
+   "mSA_right_format": 52.87,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0307,
+   "in_siamdt_test_json": 49.97,
+   "misread_in_siamdt_test_json": false,
+   "complete_variant_folders": [
+    "Defaults/SeqTrack/seqtrack_b256",
+    "Defaults/SeqTrack/seqtrack_b384"
+   ],
+   "differs_from_siamdt_test_json": "same x,y,w,h reading; this script scored the first complete variant folder (files_from), siamdt_test.json scored a different one of complete_variant_folders"
+  },
+  "Defaults/SiamBAN": {
+   "scored": true,
+   "files_from": "Defaults/SiamBAN",
+   "format": "xywh",
+   "mSA_read_as_xywh": 36.69,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 36.69,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0065,
+   "in_siamdt_test_json": 36.69,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/SiamCAR": {
+   "scored": true,
+   "files_from": "Defaults/SiamCAR",
+   "format": "xywh",
+   "mSA_read_as_xywh": 41.73,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 41.73,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0063,
+   "in_siamdt_test_json": 41.73,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/SiamFC": {
+   "scored": true,
+   "files_from": "Defaults/SiamFC",
+   "format": "xywh",
+   "mSA_read_as_xywh": 35.15,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 35.15,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0075,
+   "in_siamdt_test_json": 35.15,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/SiamFC++": {
+   "scored": true,
+   "files_from": "Defaults/SiamFC++",
+   "format": "xywh",
+   "mSA_read_as_xywh": 41.03,
+   "mSA_read_as_x1y1x2y2": 0.1,
+   "mSA_right_format": 41.03,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0898,
+   "in_siamdt_test_json": 41.03,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/SiamRCNN": {
+   "scored": true,
+   "files_from": "Defaults/SiamRCNN",
+   "format": "xywh",
+   "mSA_read_as_xywh": 60.54,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 60.54,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0002,
+   "in_siamdt_test_json": 60.54,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/SiamRPN": {
+   "scored": true,
+   "files_from": "Defaults/SiamRPN",
+   "format": "xywh",
+   "mSA_read_as_xywh": 38.23,
+   "mSA_read_as_x1y1x2y2": 0.03,
+   "mSA_right_format": 38.23,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0171,
+   "in_siamdt_test_json": 38.23,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/SiamRPN++": {
+   "scored": true,
+   "files_from": "Defaults/SiamRPN++",
+   "format": "xywh",
+   "mSA_read_as_xywh": 39.9,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 39.9,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.008,
+   "in_siamdt_test_json": 39.9,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/Staple": {
+   "scored": true,
+   "files_from": "Defaults/Staple",
+   "format": "xywh",
+   "mSA_read_as_xywh": 24.25,
+   "mSA_read_as_x1y1x2y2": 0.01,
+   "mSA_right_format": 24.25,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0083,
+   "in_siamdt_test_json": 24.25,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/Stark": {
+   "scored": true,
+   "files_from": "Defaults/Stark/Stark101",
+   "format": "xywh",
+   "mSA_read_as_xywh": 54.15,
+   "mSA_read_as_x1y1x2y2": 0.01,
+   "mSA_right_format": 54.15,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0165,
+   "in_siamdt_test_json": 54.15,
+   "misread_in_siamdt_test_json": false,
+   "complete_variant_folders": [
+    "Defaults/Stark/Stark101",
+    "Defaults/Stark/Stark50"
+   ]
+  },
+  "Defaults/Super_DiMP": {
+   "scored": true,
+   "files_from": "Defaults/Super_DiMP",
+   "format": "xywh",
+   "mSA_read_as_xywh": 53.12,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 53.12,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0,
+   "in_siamdt_test_json": 53.12,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/SwinTrack-Base": {
+   "scored": false,
+   "reason": "no text file for every test sequence"
+  },
+  "Defaults/SwinTrack-Tiny": {
+   "scored": false,
+   "reason": "no text file for every test sequence"
+  },
+  "Defaults/TADT": {
+   "scored": true,
+   "files_from": "Defaults/TADT",
+   "format": "xywh",
+   "mSA_read_as_xywh": 41.91,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 41.91,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0299,
+   "in_siamdt_test_json": 41.91,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/TCTrack": {
+   "scored": true,
+   "files_from": "Defaults/TCTrack",
+   "format": "xywh",
+   "mSA_read_as_xywh": 35.37,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 35.37,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0199,
+   "in_siamdt_test_json": 35.37,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/ToMP": {
+   "scored": true,
+   "files_from": "Defaults/ToMP/tomp101",
+   "format": "xywh",
+   "mSA_read_as_xywh": 54.52,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 54.52,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0009,
+   "in_siamdt_test_json": 52.95,
+   "misread_in_siamdt_test_json": false,
+   "complete_variant_folders": [
+    "Defaults/ToMP/tomp101",
+    "Defaults/ToMP/tomp50"
+   ],
+   "differs_from_siamdt_test_json": "same x,y,w,h reading; this script scored the first complete variant folder (files_from), siamdt_test.json scored a different one of complete_variant_folders"
+  },
+  "Defaults/TrDiMP": {
+   "scored": true,
+   "files_from": "Defaults/TrDiMP",
+   "format": "xywh",
+   "mSA_read_as_xywh": 50.2,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 50.2,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0021,
+   "in_siamdt_test_json": 50.2,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/TransT": {
+   "scored": true,
+   "files_from": "Defaults/TransT",
+   "format": "xywh",
+   "mSA_read_as_xywh": 47.74,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 47.74,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0034,
+   "in_siamdt_test_json": 47.74,
+   "misread_in_siamdt_test_json": false
+  },
+  "Defaults/Unicorn_sot": {
+   "scored": true,
+   "files_from": "Defaults/Unicorn_sot/unicorn_track_large",
+   "format": "xywh",
+   "mSA_read_as_xywh": 56.55,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 56.55,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0062,
+   "in_siamdt_test_json": 55.42,
+   "misread_in_siamdt_test_json": false,
+   "complete_variant_folders": [
+    "Defaults/Unicorn_sot/unicorn_track_large",
+    "Defaults/Unicorn_sot/unicorn_track_tiny"
+   ],
+   "differs_from_siamdt_test_json": "same x,y,w,h reading; this script scored the first complete variant folder (files_from), siamdt_test.json scored a different one of complete_variant_folders"
+  },
+  "Trained_with_antiuav410/ATOM": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/ATOM/default",
+   "format": "xywh",
+   "mSA_read_as_xywh": 51.37,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 51.37,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.012,
+   "in_siamdt_test_json": 51.37,
+   "misread_in_siamdt_test_json": false
+  },
+  "Trained_with_antiuav410/AiATrack": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/AiATrack/baseline",
+   "format": "xywh",
+   "mSA_read_as_xywh": 59.56,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 59.56,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0007,
+   "in_siamdt_test_json": 59.56,
+   "misread_in_siamdt_test_json": false
+  },
+  "Trained_with_antiuav410/DiMP": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/DiMP/dimp50",
+   "format": "xywh",
+   "mSA_read_as_xywh": 56.66,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 56.66,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0018,
+   "in_siamdt_test_json": 56.66,
+   "misread_in_siamdt_test_json": false,
+   "complete_variant_folders": [
+    "Trained_with_antiuav410/DiMP/dimp50",
+    "Trained_with_antiuav410/DiMP/prdimp50",
+    "Trained_with_antiuav410/DiMP/super_dimp"
+   ]
+  },
+  "Trained_with_antiuav410/DropTrack": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/DropTrack/ostrack/vitb_384_mae_ce_32x4_got10k_ep100",
+   "format": "xywh",
+   "mSA_read_as_xywh": 60.15,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 60.15,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0013,
+   "in_siamdt_test_json": 60.15,
+   "misread_in_siamdt_test_json": false
+  },
+  "Trained_with_antiuav410/GlobalTrack": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/GlobalTrack",
+   "format": "x1y1x2y2",
+   "mSA_read_as_xywh": 1.18,
+   "mSA_read_as_x1y1x2y2": 65.75,
+   "mSA_right_format": 65.75,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 1.0,
+   "in_siamdt_test_json": 1.18,
+   "misread_in_siamdt_test_json": true
+  },
+  "Trained_with_antiuav410/KYS": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/KYS/default",
+   "format": "xywh",
+   "mSA_read_as_xywh": 44.9,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 44.9,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0015,
+   "in_siamdt_test_json": 44.9,
+   "misread_in_siamdt_test_json": false
+  },
+  "Trained_with_antiuav410/KeepTrack": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/KeepTrack",
+   "format": "xywh",
+   "mSA_read_as_xywh": 56.8,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 56.8,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0,
+   "in_siamdt_test_json": 56.8,
+   "misread_in_siamdt_test_json": false
+  },
+  "Trained_with_antiuav410/MixFormerV2": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/MixFormerV2/mixformer2_vit_online/288_depth8_score",
+   "format": "xywh",
+   "mSA_read_as_xywh": 59.65,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 59.65,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0114,
+   "in_siamdt_test_json": 59.65,
+   "misread_in_siamdt_test_json": false
+  },
+  "Trained_with_antiuav410/ROAM": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/ROAM",
+   "format": "xywh",
+   "mSA_read_as_xywh": 43.03,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 43.03,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0028,
+   "in_siamdt_test_json": 43.03,
+   "misread_in_siamdt_test_json": false
+  },
+  "Trained_with_antiuav410/SiamBAN": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/SiamBAN",
+   "format": "xywh",
+   "mSA_read_as_xywh": 47.32,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 47.32,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0048,
+   "in_siamdt_test_json": 47.32,
+   "misread_in_siamdt_test_json": false
+  },
+  "Trained_with_antiuav410/SiamCAR": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/SiamCAR",
+   "format": "xywh",
+   "mSA_read_as_xywh": 46.93,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 46.93,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.007,
+   "in_siamdt_test_json": 46.93,
+   "misread_in_siamdt_test_json": false
+  },
+  "Trained_with_antiuav410/SiamDT": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/SiamDT",
+   "format": "xywh",
+   "mSA_read_as_xywh": 68.19,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 68.19,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0006,
+   "in_siamdt_test_json": null,
+   "misread_in_siamdt_test_json": false
+  },
+  "Trained_with_antiuav410/Stark-ST101": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/Stark-ST101",
+   "format": "xywh",
+   "mSA_read_as_xywh": 57.15,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 57.15,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0145,
+   "in_siamdt_test_json": 57.15,
+   "misread_in_siamdt_test_json": false
+  },
+  "Trained_with_antiuav410/SwinTrack-Base": {
+   "scored": false,
+   "reason": "no text file for every test sequence"
+  },
+  "Trained_with_antiuav410/SwinTrack-Tiny": {
+   "scored": false,
+   "reason": "no text file for every test sequence"
+  },
+  "Trained_with_antiuav410/TCTrack": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/TCTrack",
+   "format": "xywh",
+   "mSA_read_as_xywh": 41.64,
+   "mSA_read_as_x1y1x2y2": 0.01,
+   "mSA_right_format": 41.64,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0201,
+   "in_siamdt_test_json": 41.64,
+   "misread_in_siamdt_test_json": false
+  },
+  "Trained_with_antiuav410/ToMP": {
+   "scored": true,
+   "files_from": "Trained_with_antiuav410/ToMP/tomp101",
+   "format": "xywh",
+   "mSA_read_as_xywh": 55.1,
+   "mSA_read_as_x1y1x2y2": 0.0,
+   "mSA_right_format": 55.1,
+   "rows_with_x2_gt_x1_and_y2_gt_y1": 0.0,
+   "in_siamdt_test_json": 55.09,
+   "misread_in_siamdt_test_json": false,
+   "complete_variant_folders": [
+    "Trained_with_antiuav410/ToMP/tomp101",
+    "Trained_with_antiuav410/ToMP/tomp50"
+   ]
+  }
+ },
+ "variant_note": "Six Defaults trackers ship several complete variant folders; their score here differs from siamdt_test.json only through which variant is scored (see differs_from_siamdt_test_json). No format problem in them."
+}
