@@ -57,8 +57,15 @@ def _slice(s: Sequence, a: int, n: int) -> Sequence:
 
 
 def render(seq: Sequence, boxes, presence, start: int, n: int, scale: int = 2, show_truth: bool = True,
-           title: str = "", threshold: float | None = None, missed: list | None = None):
+           title: str = "", threshold: float | None = None, missed: list | None = None, ui: float = 1.0):
+    """ui scales every overlay (lines, text, banners) so a high-resolution render keeps the same layout."""
     import cv2
+
+    def u(v):
+        return round(v * ui)
+
+    def t(v):
+        return v * ui
 
     frames, was_absent = [], False
     for i in range(start, min(start + n, len(seq))):
@@ -67,32 +74,33 @@ def render(seq: Sequence, boxes, presence, start: int, n: int, scale: int = 2, s
         H, W = img.shape[:2]
         if show_truth and seq.visible(i):
             x, y, w, h = (np.array(seq.boxes[i]) * scale).astype(int)
-            cv2.rectangle(img, (x - 3, y - 3), (x + w + 3, y + h + 3), GREY, 1)
+            cv2.rectangle(img, (x - u(3), y - u(3)), (x + w + u(3), y + h + u(3)), GREY, max(1, u(1)), cv2.LINE_AA)
         b = boxes[i]
         if b:
             coasting = bool(missed and missed[i] > 0)
             x, y, w, h = (np.array(b) * scale).astype(int)
             col = AMBER if coasting else GREEN
-            cv2.rectangle(img, (x, y), (x + w, y + h), col, 2)
-            cv2.putText(img, "DRONE", (x, max(14, y - 6)), cv2.FONT_HERSHEY_SIMPLEX, 0.5, col, 1, cv2.LINE_AA)
+            cv2.rectangle(img, (x, y), (x + w, y + h), col, max(1, u(2)), cv2.LINE_AA)
+            cv2.putText(img, "DRONE", (x, max(u(14), y - u(6))), cv2.FONT_HERSHEY_SIMPLEX, t(0.5), col, max(1, u(1)), cv2.LINE_AA)
             if was_absent:
-                cv2.rectangle(img, (0, 0), (W - 1, H - 1), RED, 6)
-                cv2.putText(img, "RE-ACQUIRED", (W // 2 - 90, 62), cv2.FONT_HERSHEY_SIMPLEX, 0.9, RED, 2, cv2.LINE_AA)
+                cv2.rectangle(img, (0, 0), (W - 1, H - 1), RED, u(6))
+                cv2.putText(img, "RE-ACQUIRED", (W // 2 - u(90), u(62)), cv2.FONT_HERSHEY_SIMPLEX, t(0.9), RED, u(2), cv2.LINE_AA)
             was_absent = False
         else:
-            cv2.rectangle(img, (W // 2 - 80, 34), (W // 2 + 80, 70), (40, 40, 40), -1)
-            cv2.putText(img, "ABSENT", (W // 2 - 55, 62), cv2.FONT_HERSHEY_SIMPLEX, 0.9, AMBER, 2, cv2.LINE_AA)
+            cv2.rectangle(img, (W // 2 - u(80), u(34)), (W // 2 + u(80), u(70)), (40, 40, 40), -1)
+            cv2.putText(img, "ABSENT", (W // 2 - u(55), u(62)), cv2.FONT_HERSHEY_SIMPLEX, t(0.9), AMBER, u(2), cv2.LINE_AA)
             was_absent = True
         # presence bar
-        bw = int(160 * min(1.0, presence[i]))
-        cv2.rectangle(img, (12, H - 28), (172, H - 12), (40, 40, 40), -1)
-        cv2.rectangle(img, (12, H - 28), (12 + bw, H - 12), GREEN if b else AMBER, -1)
+        bw = int(u(160) * min(1.0, presence[i]))
+        cv2.rectangle(img, (u(12), H - u(28)), (u(172), H - u(12)), (40, 40, 40), -1)
+        cv2.rectangle(img, (u(12), H - u(28)), (u(12) + bw, H - u(12)), GREEN if b else AMBER, -1)
         if threshold is not None:
-            tx = 12 + int(160 * threshold)
-            cv2.line(img, (tx, H - 32), (tx, H - 8), WHITE, 1)
-        cv2.putText(img, f"presence {presence[i]:.2f}", (180, H - 14), cv2.FONT_HERSHEY_SIMPLEX, 0.45, WHITE, 1, cv2.LINE_AA)
+            tx = u(12) + int(u(160) * threshold)
+            cv2.line(img, (tx, H - u(32)), (tx, H - u(8)), WHITE, max(1, u(1)))
+        cv2.putText(img, f"presence {presence[i]:.2f}", (u(180), H - u(14)), cv2.FONT_HERSHEY_SIMPLEX, t(0.45), WHITE,
+                    max(1, u(1)), cv2.LINE_AA)
         if title:
-            cv2.putText(img, title, (12, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.5, WHITE, 1, cv2.LINE_AA)
+            cv2.putText(img, title, (u(12), u(22)), cv2.FONT_HERSHEY_SIMPLEX, t(0.5), WHITE, max(1, u(1)), cv2.LINE_AA)
         frames.append(img)
     return frames
 
@@ -135,6 +143,7 @@ def main(argv=None) -> None:
     ap.add_argument("--failures", type=int, default=0, help="instead: the N lowest-SA sequences, 3 s each")
     ap.add_argument("--no-truth", action="store_true")
     ap.add_argument("--scale", type=int, default=2)
+    ap.add_argument("--ui-scale", type=float, default=1.0, help="overlay size; set to --scale for an HD render")
     ap.add_argument("--cache-root", type=Path, default=ROOT / "cache")
     ap.add_argument("--out", type=Path, default=Path("docs/demo.mp4"))
     a = ap.parse_args(argv)
@@ -171,7 +180,8 @@ def main(argv=None) -> None:
                 raise SystemExit("no clip with a lost-absent-reacquired pattern; pass --sequence and --start")
             _, s, st = pick
         boxes, pres = results[s.name]
-        frames = render(s, boxes, pres, st, n, a.scale, not a.no_truth, f"{a.root.name} {a.split}  {s.name}", cfg.present, misses[s.name])
+        frames = render(s, boxes, pres, st, n, a.scale, not a.no_truth, f"{a.root.name} {a.split}  {s.name}", cfg.present,
+                        misses[s.name], a.ui_scale)
         print(f"clip: {s.name} frames {st}-{st + len(frames)}")
     write_video(frames, a.out, a.fps)
     print(f"wrote {a.out} ({len(frames)} frames)")
