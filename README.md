@@ -4,6 +4,8 @@ Find a drone a few pixels wide in thermal video, hold the track through clutter,
 leaves view, and pick it up again when it comes back. Scored with mean state accuracy (mSA) on the
 Anti-UAV410 and CST Anti-UAV test sets, against published trackers re-scored with the official code.
 
+I set the goals and direct the work; AI coding agents write most of the code.
+
 <p align="center"><img src="docs/demo.gif" width="360" alt="Thermal test video: a tiny drone is boxed, the tracker reports ABSENT when it leaves view, then re-acquires it"></p>
 <p align="center"><sub>Anti-UAV410 test video the model never trained on: lock, "absent" while the drone is out of view, re-acquire. Full video: <a href="docs/demo.mp4">docs/demo.mp4</a></sub></p>
 
