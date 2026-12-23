@@ -1,0 +1,376 @@
+{
+ "doc": "Tracker robustness to worse detections (k2), from cached detections only, frozen settings.      python scripts/robustness.py   -> results/paper-checks/robustness_damaged_detections.json  Fixed in docs/prereg_cpu_k2_k4.md (2026-12-22) before running. Data and scoring as cpu_analyses.py: Anti-UAV410 test (official rules) and CST Anti-UAV test (its own rules), cache a410_s10_ft, settings configs/tracker_tuned.json, unchanged. Each damage is applied to the cached detections of every frame after frame 1 (frame 1 is the given box), independently per frame:   drop p      each detection removed with probability p (p = 0.05, 0.10, 0.20, 0.40)   jitter j    centre moved by N(0, j*w) and N(0, j*h), width and height each scaled by exp(N(0, j))               (j = 0.05, 0.10, 0.20); the appearance patch is left as cached   false r     Poisson(r) extra boxes per frame (r = 0.1, 0.5), centred uniformly in the frame; size,               score and patch copied together from a random cached detection of the same sequence whose               score is at or below that sequence's median detection score (the clutter-like half) 10 seeds per damage (0-9); random stream seeded by (seed, damage index, sequence index). Reported per set and damage: mSA averaged over seeds, min and max over seeds, 95% bootstrap interval over sequences (per-sequence SA averaged over seeds, 10,000 draws), and the paired difference against the undamaged run with its interval. Robustness only: the frozen settings do not change whatever it shows. ",
+ "seeds": 10,
+ "rows": {
+  "AntiUAV410_test": {
+   "sequences": 120,
+   "damages": {
+    "undamaged": {
+     "mSA": 71.02,
+     "ci95_over_sequences": [
+      68.41,
+      73.43
+     ],
+     "seed_min": 71.02,
+     "seed_max": 71.02,
+     "vs_undamaged": {
+      "diff_mSA": -0.0,
+      "ci95": [
+       -0.0,
+       0.0
+      ],
+      "wins": 0,
+      "losses": 0
+     }
+    },
+    "drop 0.05": {
+     "mSA": 70.53,
+     "ci95_over_sequences": [
+      67.93,
+      72.94
+     ],
+     "seed_min": 70.5,
+     "seed_max": 70.58,
+     "vs_undamaged": {
+      "diff_mSA": -0.49,
+      "ci95": [
+       -0.55,
+       -0.43
+      ],
+      "wins": 1,
+      "losses": 119
+     }
+    },
+    "drop 0.1": {
+     "mSA": 69.99,
+     "ci95_over_sequences": [
+      67.39,
+      72.39
+     ],
+     "seed_min": 69.94,
+     "seed_max": 70.02,
+     "vs_undamaged": {
+      "diff_mSA": -1.03,
+      "ci95": [
+       -1.15,
+       -0.92
+      ],
+      "wins": 2,
+      "losses": 118
+     }
+    },
+    "drop 0.2": {
+     "mSA": 68.36,
+     "ci95_over_sequences": [
+      65.78,
+      70.74
+     ],
+     "seed_min": 68.29,
+     "seed_max": 68.41,
+     "vs_undamaged": {
+      "diff_mSA": -2.66,
+      "ci95": [
+       -2.89,
+       -2.43
+      ],
+      "wins": 1,
+      "losses": 119
+     }
+    },
+    "drop 0.4": {
+     "mSA": 61.65,
+     "ci95_over_sequences": [
+      59.25,
+      63.91
+     ],
+     "seed_min": 61.5,
+     "seed_max": 61.83,
+     "vs_undamaged": {
+      "diff_mSA": -9.37,
+      "ci95": [
+       -9.89,
+       -8.83
+      ],
+      "wins": 1,
+      "losses": 119
+     }
+    },
+    "jitter 0.05": {
+     "mSA": 67.26,
+     "ci95_over_sequences": [
+      64.84,
+      69.48
+     ],
+     "seed_min": 67.24,
+     "seed_max": 67.29,
+     "vs_undamaged": {
+      "diff_mSA": -3.76,
+      "ci95": [
+       -3.98,
+       -3.53
+      ],
+      "wins": 0,
+      "losses": 120
+     }
+    },
+    "jitter 0.1": {
+     "mSA": 60.12,
+     "ci95_over_sequences": [
+      58.02,
+      62.05
+     ],
+     "seed_min": 60.09,
+     "seed_max": 60.14,
+     "vs_undamaged": {
+      "diff_mSA": -10.9,
+      "ci95": [
+       -11.47,
+       -10.32
+      ],
+      "wins": 0,
+      "losses": 120
+     }
+    },
+    "jitter 0.2": {
+     "mSA": 46.11,
+     "ci95_over_sequences": [
+      44.57,
+      47.53
+     ],
+     "seed_min": 46.04,
+     "seed_max": 46.16,
+     "vs_undamaged": {
+      "diff_mSA": -24.91,
+      "ci95": [
+       -26.03,
+       -23.72
+      ],
+      "wins": 0,
+      "losses": 120
+     }
+    },
+    "false 0.1": {
+     "mSA": 70.96,
+     "ci95_over_sequences": [
+      68.35,
+      73.35
+     ],
+     "seed_min": 70.95,
+     "seed_max": 70.97,
+     "vs_undamaged": {
+      "diff_mSA": -0.06,
+      "ci95": [
+       -0.09,
+       -0.05
+      ],
+      "wins": 1,
+      "losses": 78
+     }
+    },
+    "false 0.5": {
+     "mSA": 70.72,
+     "ci95_over_sequences": [
+      68.14,
+      73.12
+     ],
+     "seed_min": 70.7,
+     "seed_max": 70.75,
+     "vs_undamaged": {
+      "diff_mSA": -0.3,
+      "ci95": [
+       -0.4,
+       -0.21
+      ],
+      "wins": 0,
+      "losses": 87
+     }
+    }
+   }
+  },
+  "CST_test": {
+   "sequences": 60,
+   "damages": {
+    "undamaged": {
+     "mSA": 43.07,
+     "ci95_over_sequences": [
+      39.54,
+      46.56
+     ],
+     "seed_min": 43.07,
+     "seed_max": 43.07,
+     "vs_undamaged": {
+      "diff_mSA": -0.0,
+      "ci95": [
+       -0.0,
+       0.0
+      ],
+      "wins": 0,
+      "losses": 0
+     }
+    },
+    "drop 0.05": {
+     "mSA": 42.99,
+     "ci95_over_sequences": [
+      39.49,
+      46.47
+     ],
+     "seed_min": 42.94,
+     "seed_max": 43.06,
+     "vs_undamaged": {
+      "diff_mSA": -0.08,
+      "ci95": [
+       -0.15,
+       -0.0
+      ],
+      "wins": 16,
+      "losses": 44
+     }
+    },
+    "drop 0.1": {
+     "mSA": 42.88,
+     "ci95_over_sequences": [
+      39.41,
+      46.34
+     ],
+     "seed_min": 42.81,
+     "seed_max": 42.93,
+     "vs_undamaged": {
+      "diff_mSA": -0.19,
+      "ci95": [
+       -0.33,
+       -0.05
+      ],
+      "wins": 17,
+      "losses": 43
+     }
+    },
+    "drop 0.2": {
+     "mSA": 42.4,
+     "ci95_over_sequences": [
+      38.98,
+      45.81
+     ],
+     "seed_min": 42.29,
+     "seed_max": 42.46,
+     "vs_undamaged": {
+      "diff_mSA": -0.67,
+      "ci95": [
+       -0.97,
+       -0.36
+      ],
+      "wins": 17,
+      "losses": 43
+     }
+    },
+    "drop 0.4": {
+     "mSA": 39.99,
+     "ci95_over_sequences": [
+      36.87,
+      43.12
+     ],
+     "seed_min": 39.82,
+     "seed_max": 40.05,
+     "vs_undamaged": {
+      "diff_mSA": -3.08,
+      "ci95": [
+       -3.98,
+       -2.11
+      ],
+      "wins": 12,
+      "losses": 48
+     }
+    },
+    "jitter 0.05": {
+     "mSA": 42.34,
+     "ci95_over_sequences": [
+      38.91,
+      45.73
+     ],
+     "seed_min": 42.3,
+     "seed_max": 42.38,
+     "vs_undamaged": {
+      "diff_mSA": -0.73,
+      "ci95": [
+       -0.92,
+       -0.57
+      ],
+      "wins": 6,
+      "losses": 54
+     }
+    },
+    "jitter 0.1": {
+     "mSA": 40.1,
+     "ci95_over_sequences": [
+      36.95,
+      43.24
+     ],
+     "seed_min": 40.05,
+     "seed_max": 40.13,
+     "vs_undamaged": {
+      "diff_mSA": -2.97,
+      "ci95": [
+       -3.57,
+       -2.41
+      ],
+      "wins": 4,
+      "losses": 56
+     }
+    },
+    "jitter 0.2": {
+     "mSA": 34.01,
+     "ci95_over_sequences": [
+      31.38,
+      36.67
+     ],
+     "seed_min": 33.93,
+     "seed_max": 34.07,
+     "vs_undamaged": {
+      "diff_mSA": -9.06,
+      "ci95": [
+       -10.54,
+       -7.64
+      ],
+      "wins": 3,
+      "losses": 57
+     }
+    },
+    "false 0.1": {
+     "mSA": 42.97,
+     "ci95_over_sequences": [
+      39.45,
+      46.48
+     ],
+     "seed_min": 42.94,
+     "seed_max": 42.99,
+     "vs_undamaged": {
+      "diff_mSA": -0.1,
+      "ci95": [
+       -0.18,
+       -0.04
+      ],
+      "wins": 0,
+      "losses": 11
+     }
+    },
+    "false 0.5": {
+     "mSA": 42.7,
+     "ci95_over_sequences": [
+      39.18,
+      46.23
+     ],
+     "seed_min": 42.67,
+     "seed_max": 42.74,
+     "vs_undamaged": {
+      "diff_mSA": -0.37,
+      "ci95": [
+       -0.65,
+       -0.15
+      ],
+      "wins": 0,
+      "losses": 12
+     }
+    }
+   }
+  }
+ }
+}
