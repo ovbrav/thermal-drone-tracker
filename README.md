@@ -14,13 +14,13 @@ I set the goals and direct the work; AI coding agents write most of the code.
 | Test set | Ours | Published baseline, re-scored by us with the official code |
 |---|---|---|
 | **Anti-UAV410 test** (120 videos) | **71.02 mSA** | SiamDT 68.19 (67.69 as retrained by the CST Anti-UAV authors) |
-| **CST Anti-UAV test** (60 videos), trained only on Anti-UAV410 | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84 trained on CST; about 31 when trained on Anti-UAV410 only, as we were |
+| **CST Anti-UAV test** (60 videos), trained only on Anti-UAV410 | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84 trained on CST; about 31 when trained on Anti-UAV410 only, as we were. A larger SAM 3 model trained only on Anti-UAV410 reports 58.42 |
 
 **Read these with the numbers:**
 
 * **One training run.** Resampling the 120 test videos gives 71.02 a 95% interval of [68.4, 73.4]. That contains
-  the best published result we found (MCATrack, 69.18), so ours is higher but not clearly separated from it. The
-  gap to SiamDT can be tested video by video: +2.83 [1.51, 4.21]. CST is 43.07 [39.5, 46.6].
+  the best result we found in a paper (70.86, a fine-tuned SAM 3 model), so the two are level. ReSeT, a code
+  release without a paper, scores higher: 73.82. The gap to SiamDT can be tested video by video: +2.83 [1.51, 4.21]. CST is 43.07 [39.5, 46.6].
 * **Part of the score is for saying "absent".** The metric gives credit for drawing no box when the drone is gone,
   and SiamDT always draws one. If our tracker is forced to draw a box on every frame, Anti-UAV410 falls from 71.02
   to 70.17 and CST from 43.07 to 33.41. On CST, 33.41 is still above trackers trained on Anti-UAV410 only (31.0)
@@ -38,31 +38,39 @@ drone data.
 
 * **Anti-UAV410:** 2.83 points above SiamDT, the published tracker we re-scored. SiamDT's released
   result files score 68.19 against the current test labels, the figure MCATrack's table also prints. The
-  CST Anti-UAV authors retrained SiamDT and got 67.69; we compare against the higher 68.19. A literature
-  search (22 Dec 2026, not exhaustive; MTV, IEEE TCSVT 2026, could not be read) found newer trackers reporting state
-  accuracy on Anti-UAV410 up to 69.18 (MCATrack, ICCV 2025, "Tracking Tiny Drones against Clutter",
-  Table 4); others reported 69.06 (DAFTrack, Remote Sensing, Dec 2026), 69.1 (FSTC-DiMP), 68.81
-  (DLST, CVPR Workshops 2025), 68.58 (Enhanced-SiamDT), 67.03 (SiamDiff) and 66.3 (UAUTrack). Those
-  are as published: their result files are not released, so we could not re-score them. Our 71.02 is
-  1.84 above the highest of them. One paper does print a higher number: SiamDFF (Fang et al., arXiv
-  2512.04581, listed as accepted by IEEE Transactions on Multimedia) reports 0.721 mSA on "UAV410" in
-  its supplementary Table VIII. It cites the earlier Anti-UAV dataset paper for "UAV410", describes
-  training on ten other infrared sequences, and does not say which split was used, how the baselines were
-  trained for that table, or how mSA was computed, and its baselines score far below their standard-protocol numbers
-  (GlobalTrack 60.1 there vs 66.3-66.45 in the Anti-UAV410, UAUTrack and MCATrack papers; ROMTrack
-  30.9 vs 55.7). So we cannot tell whether 72.1 is comparable, and we do not claim to beat it. Our
-  wording: "above every published Anti-UAV410 result we found that uses the standard protocol
-  (official train/test split and toolkit)", not "state of the art".
+  CST Anti-UAV authors retrained SiamDT and got 67.69; we compare against the higher 68.19. Our search
+  (24 Dec 2026, not exhaustive; MTV, IEEE TCSVT 2026, could not be read) found this around our score:
+  * **Higher: ReSeT, 73.82.** [ReSeT](https://github.com/JasherSU/ReSeT) (Dec 2026) is a public code release; we
+    found no paper for it yet. We re-scored its released result files and get the same 73.82, which is 2.80 above
+    ours [0.12, 5.32], better on 83 of 120 videos. It also locates visible drones better (75.11 vs 70.94 mean IoU).
+    Files: `results/baselines/reset_test.json`, `scripts/rescore_reset.py`.
+  * **Level: 70.86,** the best result we found in a paper: a fine-tuned SAM 3 with target masks
+    ([Hu et al.](https://www.mdpi.com/2072-4292/18/23/4233), Remote Sensing, Dec 2026). A 0.16-point gap is no
+    real difference.
+  * **Lower, as published:** 69.41 (SAM-STIR, IEEE TGRS 2026, read from its abstract only), 69.18 (MCATrack, ICCV 2025,
+    Table 4), 69.1 (FSTC-DiMP), 69.06 (DAFTrack), 68.81 (DLST), 68.58 (Enhanced-SiamDT), 67.03 (SiamDiff) and
+    66.3 (UAUTrack). We found no result files for these, so we could not re-score them.
+  * **Not comparable:** SiamDFF (Fang et al., arXiv 2512.04581, listed as accepted by IEEE Transactions on Multimedia)
+    reports 0.721 mSA on "UAV410" in its supplementary Table VIII. It cites the earlier Anti-UAV dataset paper for
+    "UAV410", describes training on ten other infrared sequences, does not state the split or how mSA was
+    computed, and its baselines score far below their standard-protocol numbers (GlobalTrack 60.1 there vs
+    66.3-66.45 in the Anti-UAV410, UAUTrack and MCATrack papers; ROMTrack 30.9 vs 55.7).
+
+  So we do not claim the top score. Until 24 Dec 2026 this page said "above every published result we found"; the two
+  December results changed that.
 * **CST Anti-UAV, trained only on Anti-UAV410:** our detector never saw a CST frame and the tracker
   settings were tuned on Anti-UAV410 val only. (We avoid "zero-shot": the model was trained on thermal
-  drone tracking, just not on CST.) The fairest comparison is the CST paper's own runs of SiamDT and
-  GlobalTrack trained on Anti-UAV410 only, which score 30.95 and 30.96 (its Table 4). The versions
-  trained on CST score 35.84 (SiamDT) and 35.92 (GlobalTrack), and those reproduce exactly from the released result files
+  drone tracking, just not on CST.) The CST paper's own runs of SiamDT and
+  GlobalTrack trained on Anti-UAV410 only score 30.95 and 30.96 (its Table 4). A much larger model does far better
+  in the same setting: SAM 3 fine-tuned on Anti-UAV410 only reports 58.42
+  ([Hu et al.](https://www.mdpi.com/2072-4292/18/23/4233)). SAM-STIR, by the same authors, reports 62.63; we could read
+  only its abstract, so we don't know its training data. ReSeT, trained on CST, reports 40.73 at best. SiamDT and
+  GlobalTrack trained on CST score 35.84 and 35.92, and those reproduce exactly from the released result files
   (`results/baselines/cst_test.json`).
 
 **Anti-UAV410 test by attribute** (number of videos in brackets; from `docs/results_a410.md`). We are
-ahead of SiamDT on all 10 attributes; per-attribute results for MCATrack and the other newer trackers
-are not published, so this comparison is against SiamDT only:
+ahead of SiamDT on all 10 attributes; this comparison is against SiamDT only, not ReSeT
+or the other newer trackers:
 
 | | Ours | SiamDT | Gap |
 |---|---|---|---|

@@ -1,0 +1,255 @@
+{
+ "source": "https://github.com/JasherSU/ReSeT",
+ "split": "Anti-UAV410 test",
+ "sequences": 120,
+ "note": "Released result files, a box on every frame. Scored with the official SA rule.",
+ "trackers": {
+  "CompressTracker/Base": {
+   "mSA": 53.19,
+   "mSA_ci95": [
+    48.35,
+    57.96
+   ],
+   "mean_iou_visible": 54.02,
+   "minus_ours_mSA": -17.83,
+   "minus_ours_mSA_ci95": [
+    -21.35,
+    -14.41
+   ],
+   "minus_ours_iou_visible": -16.92,
+   "minus_ours_iou_visible_ci95": [
+    -20.42,
+    -13.58
+   ],
+   "sequences_better_than_ours": 12
+  },
+  "CompressTracker/ReSeT": {
+   "mSA": 62.52,
+   "mSA_ci95": [
+    58.62,
+    66.25
+   ],
+   "mean_iou_visible": 63.43,
+   "minus_ours_mSA": -8.5,
+   "minus_ours_mSA_ci95": [
+    -10.83,
+    -6.37
+   ],
+   "minus_ours_iou_visible": -7.51,
+   "minus_ours_iou_visible_ci95": [
+    -9.59,
+    -5.56
+   ],
+   "sequences_better_than_ours": 18
+  },
+  "ORTrack/Base": {
+   "mSA": 64.49,
+   "mSA_ci95": [
+    59.2,
+    69.39
+   ],
+   "mean_iou_visible": 65.43,
+   "minus_ours_mSA": -6.53,
+   "minus_ours_mSA_ci95": [
+    -11.36,
+    -1.97
+   ],
+   "minus_ours_iou_visible": -5.51,
+   "minus_ours_iou_visible_ci95": [
+    -10.31,
+    -1.03
+   ],
+   "sequences_better_than_ours": 74
+  },
+  "ORTrack/OA-only": {
+   "mSA": 70.92,
+   "mSA_ci95": [
+    66.87,
+    74.63
+   ],
+   "mean_iou_visible": 72.12,
+   "minus_ours_mSA": -0.1,
+   "minus_ours_mSA_ci95": [
+    -3.46,
+    3.08
+   ],
+   "minus_ours_iou_visible": 1.18,
+   "minus_ours_iou_visible_ci95": [
+    -2.07,
+    4.2
+   ],
+   "sequences_better_than_ours": 76
+  },
+  "ORTrack/ReSeT": {
+   "mSA": 73.82,
+   "mSA_ci95": [
+    70.47,
+    76.84
+   ],
+   "mean_iou_visible": 75.11,
+   "minus_ours_mSA": 2.8,
+   "minus_ours_mSA_ci95": [
+    0.12,
+    5.32
+   ],
+   "minus_ours_iou_visible": 4.17,
+   "minus_ours_iou_visible_ci95": [
+    1.72,
+    6.49
+   ],
+   "sequences_better_than_ours": 83
+  },
+  "ORTrack/Safeguarded": {
+   "mSA": 73.12,
+   "mSA_ci95": [
+    69.49,
+    76.37
+   ],
+   "mean_iou_visible": 74.34,
+   "minus_ours_mSA": 2.1,
+   "minus_ours_mSA_ci95": [
+    -0.72,
+    4.73
+   ],
+   "minus_ours_iou_visible": 3.4,
+   "minus_ours_iou_visible_ci95": [
+    0.79,
+    5.86
+   ],
+   "sequences_better_than_ours": 82
+  },
+  "ORTrack/Zero-floor": {
+   "mSA": 73.99,
+   "mSA_ci95": [
+    70.67,
+    76.94
+   ],
+   "mean_iou_visible": 75.23,
+   "minus_ours_mSA": 2.97,
+   "minus_ours_mSA_ci95": [
+    0.44,
+    5.4
+   ],
+   "minus_ours_iou_visible": 4.3,
+   "minus_ours_iou_visible_ci95": [
+    2.03,
+    6.49
+   ],
+   "sequences_better_than_ours": 84
+  },
+  "OSTrack/Base": {
+   "mSA": 54.65,
+   "mSA_ci95": [
+    49.86,
+    59.33
+   ],
+   "mean_iou_visible": 55.52,
+   "minus_ours_mSA": -16.37,
+   "minus_ours_mSA_ci95": [
+    -19.66,
+    -13.16
+   ],
+   "minus_ours_iou_visible": -15.42,
+   "minus_ours_iou_visible_ci95": [
+    -18.65,
+    -12.28
+   ],
+   "sequences_better_than_ours": 7
+  },
+  "OSTrack/ReSeT": {
+   "mSA": 59.19,
+   "mSA_ci95": [
+    54.87,
+    63.33
+   ],
+   "mean_iou_visible": 60.14,
+   "minus_ours_mSA": -11.83,
+   "minus_ours_mSA_ci95": [
+    -14.57,
+    -9.31
+   ],
+   "minus_ours_iou_visible": -10.79,
+   "minus_ours_iou_visible_ci95": [
+    -13.4,
+    -8.34
+   ],
+   "sequences_better_than_ours": 10
+  },
+  "ROMTrack/Base": {
+   "mSA": 53.29,
+   "mSA_ci95": [
+    48.26,
+    58.16
+   ],
+   "mean_iou_visible": 54.12,
+   "minus_ours_mSA": -17.73,
+   "minus_ours_mSA_ci95": [
+    -21.44,
+    -14.19
+   ],
+   "minus_ours_iou_visible": -16.82,
+   "minus_ours_iou_visible_ci95": [
+    -20.49,
+    -13.34
+   ],
+   "sequences_better_than_ours": 10
+  },
+  "ROMTrack/ReSeT": {
+   "mSA": 59.56,
+   "mSA_ci95": [
+    55.38,
+    63.5
+   ],
+   "mean_iou_visible": 60.44,
+   "minus_ours_mSA": -11.46,
+   "minus_ours_mSA_ci95": [
+    -14.18,
+    -8.95
+   ],
+   "minus_ours_iou_visible": -10.49,
+   "minus_ours_iou_visible_ci95": [
+    -13.06,
+    -8.08
+   ],
+   "sequences_better_than_ours": 12
+  },
+  "SGLATrack/Base": {
+   "mSA": 54.2,
+   "mSA_ci95": [
+    49.37,
+    58.9
+   ],
+   "mean_iou_visible": 55.06,
+   "minus_ours_mSA": -16.83,
+   "minus_ours_mSA_ci95": [
+    -20.27,
+    -13.54
+   ],
+   "minus_ours_iou_visible": -15.88,
+   "minus_ours_iou_visible_ci95": [
+    -19.28,
+    -12.67
+   ],
+   "sequences_better_than_ours": 7
+  },
+  "SGLATrack/ReSeT": {
+   "mSA": 60.87,
+   "mSA_ci95": [
+    57.02,
+    64.51
+   ],
+   "mean_iou_visible": 61.83,
+   "minus_ours_mSA": -10.15,
+   "minus_ours_mSA_ci95": [
+    -12.6,
+    -8.0
+   ],
+   "minus_ours_iou_visible": -9.11,
+   "minus_ours_iou_visible_ci95": [
+    -11.34,
+    -7.13
+   ],
+   "sequences_better_than_ours": 10
+  }
+ }
+}

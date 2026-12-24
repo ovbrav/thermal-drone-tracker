@@ -12,10 +12,11 @@ company product without asking the authors.
 ## Published numbers we compare against
 
 * **Anti-UAV410:** SiamDT scores 68.19 when we re-score its released result files with the official code (67.69
-  as retrained by the CST Anti-UAV authors). The best published number we found is MCATrack's 69.18, which can't be re-scored because its
-  result files aren't released. The full list is in the README.
+  as retrained by the CST Anti-UAV authors). The highest score we found is ReSeT's 73.82 (public code release, no paper found; we re-scored its files and
+  get the same number). The best in a paper is 70.86 (fine-tuned SAM 3, Remote Sensing, Dec 2026). The full list is in
+  the README.
 * **CST Anti-UAV:** GlobalTrack 35.92 and SiamDT 35.84, both trained on CST; 30.96 and 30.95 when trained on
-  Anti-UAV410 only, which is our setting.
+  Anti-UAV410 only, which is our setting. A SAM 3 model fine-tuned on Anti-UAV410 only reports 58.42.
 
 ## Metric
 
