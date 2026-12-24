@@ -39,7 +39,7 @@ drone data.
 * **Anti-UAV410:** 2.83 points above SiamDT, the published tracker we re-scored. SiamDT's released
   result files score 68.19 against the current test labels, the figure MCATrack's table also prints. The
   CST Anti-UAV authors retrained SiamDT and got 67.69; we compare against the higher 68.19. Our search
-  (24 Dec 2026, not exhaustive; MTV, IEEE TCSVT 2026, could not be read) found this around our score:
+  (24 Dec 2026, not exhaustive) found this around our score:
   * **Higher: ReSeT, 73.82.** [ReSeT](https://github.com/JasherSU/ReSeT) (Dec 2026) is a public code release; we
     found no paper for it yet. We re-scored its released result files and get the same 73.82, which is 2.80 above
     ours [0.12, 5.32], better on 83 of 120 videos. It also locates visible drones better (75.11 vs 70.94 mean IoU).
@@ -48,7 +48,8 @@ drone data.
     ([Hu et al.](https://www.mdpi.com/2072-4292/18/23/4233), Remote Sensing, Dec 2026). A 0.16-point gap is no
     real difference.
   * **Lower, as published:** 69.41 (SAM-STIR, IEEE TGRS 2026, read from its abstract only), 69.18 (MCATrack, ICCV 2025,
-    Table 4), 69.1 (FSTC-DiMP), 69.06 (DAFTrack), 68.81 (DLST), 68.58 (Enhanced-SiamDT), 67.03 (SiamDiff) and
+    Table 4), 69.1 (FSTC-DiMP), 69.06 (DAFTrack), 68.81 (DLST), 68.58 (Enhanced-SiamDT), 68.5 (CMRTrack), 68.44 (MTV, IEEE TCSVT 2026,
+    Table I), 67.03 (SiamDiff) and
     66.3 (UAUTrack). We found no result files for these, so we could not re-score them.
   * **Not comparable:** SiamDFF (Fang et al., arXiv 2512.04581, listed as accepted by IEEE Transactions on Multimedia)
     reports 0.721 mSA on "UAV410" in its supplementary Table VIII. It cites the earlier Anti-UAV dataset paper for
