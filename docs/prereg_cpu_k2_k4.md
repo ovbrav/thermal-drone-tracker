@@ -30,3 +30,13 @@ Frozen system throughout: cache `a410_s10_ft`, settings `configs/tracker_tuned.j
   differences, ours minus SiamDT.
 - Layout: `tdt.demo.render` with the HD demo's settings (scale 3, overlays 3x, truth box shown), ours on
   the left, SiamDT on the right. Videos and `clips.json` stay outside git in `~/local/cpu_work/side_by_side`.
+
+## 2026-12-25: robustness with 25 seeds (after-the-fact extension of k2, written before it runs)
+
+This is an after-the-fact description of results that already exist. It changes no headline, model choice or setting.
+- **What**: the k2 robustness check above, unchanged (same sets, cache, frozen configs/tracker_tuned.json, damages
+  and random stream), with seeds 0-24 instead of 0-9 for tighter seed ranges.
+- **Check**: seeds 0-9 run first, and their summary must reproduce every number in
+  results/paper-checks/robustness_damaged_detections.json exactly before the new seeds count; otherwise the run
+  stops and writes nothing.
+- **Script and output**: scripts/robustness_25.py -> results/paper-checks/robustness_damaged_detections_25seeds.json.
