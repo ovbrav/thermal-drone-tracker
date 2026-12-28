@@ -9,16 +9,21 @@ I set the goals and direct the work; AI coding agents write most of the code.
 <p align="center"><img src="docs/demo.gif" width="360" alt="Thermal test video: a tiny drone is boxed, the tracker reports ABSENT when it leaves view, then re-acquires it"></p>
 <p align="center"><sub>Anti-UAV410 test video the model never trained on: lock, "absent" while the drone is out of view, re-acquire. Full video: <a href="docs/demo.mp4">docs/demo.mp4</a></sub></p>
 
-## Results (2026-12-15)
+## Results (2026-12-28)
 
-| Test set | Ours | Published baseline, re-scored by us with the official code |
+| Test set | Ours, mean of three training seeds | Published baseline, re-scored by us with the official code |
 |---|---|---|
-| **Anti-UAV410 test** (120 videos) | **71.02 mSA** | SiamDT 68.19 (67.69 as retrained by the CST Anti-UAV authors) |
-| **CST Anti-UAV test** (60 videos), trained only on Anti-UAV410 | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84 trained on CST; about 31 when trained on Anti-UAV410 only, as we were. A larger SAM 3 model trained only on Anti-UAV410 reports 58.42 |
+| **Anti-UAV410 test** (120 videos) | **70.74 mSA** (70.28 to 71.02) | SiamDT 68.19 (67.69 as retrained by the CST Anti-UAV authors) |
+| **CST Anti-UAV test** (60 videos), trained only on Anti-UAV410 | **43.41 mSA** (42.88 to 44.28) | GlobalTrack 35.92, SiamDT 35.84 trained on CST; about 31 when trained on Anti-UAV410 only, as we were. A larger SAM 3 model trained only on Anti-UAV410 reports 58.42 |
 
 **Read these with the numbers:**
 
-* **One training run.** Resampling the 120 test videos gives 71.02 a 95% interval of [68.4, 73.4]. That contains
+* **Three training seeds, and the released model is the best of them on Anti-UAV410.** It scores 71.02 / 43.07
+  (Anti-UAV410 / CST). Two repeats of the same recipe score 70.28 / 42.88 and 70.93 / 44.28. For each, the model and
+  tracker settings were picked on val, and each test set was run once. All three beat SiamDT video by video:
+  +2.83, +2.08 and +2.74, every 95% interval above zero. Files: `results/seeds/seeds.json`,
+  `scripts/seed_runs.sh`. **Everything below this point is about the released model.**
+* **Uncertainty over videos.** Resampling the 120 test videos gives 71.02 a 95% interval of [68.4, 73.4]. That contains
   the best result we found in a paper (70.86, a fine-tuned SAM 3 model), so the two are level. ReSeT, a code
   release without a paper, scores higher: 73.82. The gap to SiamDT can be tested video by video: +2.83 [1.51, 4.21]. CST is 43.07 [39.5, 46.6].
 * **Part of the score is for saying "absent".** The metric gives credit for drawing no box when the drone is gone,
@@ -29,14 +34,14 @@ I set the goals and direct the work; AI coding agents write most of the code.
   credit, and the evidence that we also locate the drone better is weaker (+1.49 IoU on visible frames
   [0.37, 2.64], Wilcoxon p = 0.09). Files: `results/paper-checks/`, run after the main results were fixed.
 
-Both of our numbers come from the official toolkits' own scoring code, run on our result files
+All of our test numbers come from the official toolkits' own scoring code, run on our result files
 (`scripts/verify_official.sh` for Anti-UAV410, the CST toolkit's sequence-level `eval()` for CST);
 our own metric code agrees to the last digit. mSA here is the toolkits' state accuracy (SA), averaged
 over sequences; papers usually just call it SA. Training data: the Anti-UAV410 train split only
 (detector started from the public RF-DETR checkpoint: DINOv2 backbone, Objects365 and COCO), no other
 drone data.
 
-* **Anti-UAV410:** 2.83 points above SiamDT, the published tracker we re-scored. SiamDT's released
+* **Anti-UAV410:** 2.83 points above SiamDT, the published tracker we re-scored (2.55 for the three-seed mean). SiamDT's released
   result files score 68.19 against the current test labels, the figure MCATrack's table also prints. The
   CST Anti-UAV authors retrained SiamDT and got 67.69; we compare against the higher 68.19. Our search
   (24 Dec 2026, not exhaustive) found this around our score:
@@ -45,8 +50,8 @@ drone data.
     ours [0.12, 5.32], better on 83 of 120 videos. It also locates visible drones better (75.11 vs 70.94 mean IoU).
     Files: `results/baselines/reset_test.json`, `scripts/rescore_reset.py`.
   * **Level: 70.86,** the best result we found in a paper: a fine-tuned SAM 3 with target masks
-    ([Hu et al.](https://www.mdpi.com/2072-4292/18/23/4233), Remote Sensing, Dec 2026). A 0.16-point gap is no
-    real difference.
+    ([Hu et al.](https://www.mdpi.com/2072-4292/18/23/4233), Remote Sensing, Dec 2026). Our three-seed mean is 0.12 below it
+    and our released model 0.16 above: no real difference.
   * **Lower, as published:** 69.41 (SAM-STIR, IEEE TGRS 2026, read from its abstract only), 69.18 (MCATrack, ICCV 2025,
     Table 4), 69.1 (FSTC-DiMP), 69.06 (DAFTrack), 68.81 (DLST), 68.58 (Enhanced-SiamDT), 68.5 (CMRTrack), 68.44 (MTV, IEEE TCSVT 2026,
     Table I), 67.03 (SiamDiff) and

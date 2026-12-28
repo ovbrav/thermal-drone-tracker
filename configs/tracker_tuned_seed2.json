@@ -1,0 +1,111 @@
+{
+ "tracker": {
+  "accept": 0.244,
+  "present": 0.187,
+  "presence_decay": 0.453,
+  "coast": 33,
+  "reacquire_after": 75,
+  "radius": 5.761,
+  "radius_growth": 0.082,
+  "w_motion": 0.958,
+  "w_app": 0.637,
+  "w_size": 0.185,
+  "score_power": 1.254,
+  "velocity_gain": 0.097
+ },
+ "val_mSA": 0.7351978250800933,
+ "default_val_mSA": 0.7334477676442641,
+ "trials": 400,
+ "seed": 0,
+ "split": "val",
+ "cache": "a410_s10_seed2_ft",
+ "sequences": 90,
+ "minutes": 2.5,
+ "top5": [
+  [
+   0.7351978250800933,
+   {
+    "accept": 0.244,
+    "present": 0.187,
+    "presence_decay": 0.453,
+    "coast": 33,
+    "reacquire_after": 75,
+    "radius": 5.761,
+    "radius_growth": 0.082,
+    "w_motion": 0.958,
+    "w_app": 0.637,
+    "w_size": 0.185,
+    "score_power": 1.254,
+    "velocity_gain": 0.097
+   }
+  ],
+  [
+   0.7350793203970473,
+   {
+    "accept": 0.578,
+    "present": 0.176,
+    "presence_decay": 0.598,
+    "coast": 4,
+    "reacquire_after": 12,
+    "radius": 4.192,
+    "radius_growth": 0.74,
+    "w_motion": 0.726,
+    "w_app": 0.775,
+    "w_size": 0.437,
+    "score_power": 0.78,
+    "velocity_gain": 0.715
+   }
+  ],
+  [
+   0.7350246718947249,
+   {
+    "accept": 0.52,
+    "present": 0.123,
+    "presence_decay": 0.501,
+    "coast": 34,
+    "reacquire_after": 33,
+    "radius": 16.115,
+    "radius_growth": 0.465,
+    "w_motion": 0.758,
+    "w_app": 0.566,
+    "w_size": 0.489,
+    "score_power": 1.129,
+    "velocity_gain": 0.988
+   }
+  ],
+  [
+   0.7348347135311364,
+   {
+    "accept": 0.596,
+    "present": 0.099,
+    "presence_decay": 0.512,
+    "coast": 39,
+    "reacquire_after": 19,
+    "radius": 14.366,
+    "radius_growth": 0.471,
+    "w_motion": 0.868,
+    "w_app": 0.716,
+    "w_size": 0.381,
+    "score_power": 0.972,
+    "velocity_gain": 0.156
+   }
+  ],
+  [
+   0.734706572113846,
+   {
+    "accept": 0.507,
+    "present": 0.145,
+    "presence_decay": 0.569,
+    "coast": 31,
+    "reacquire_after": 77,
+    "radius": 14.755,
+    "radius_growth": 0.981,
+    "w_motion": 0.617,
+    "w_app": 0.983,
+    "w_size": 0.419,
+    "score_power": 1.667,
+    "velocity_gain": 0.888
+   }
+  ]
+ ]
+}

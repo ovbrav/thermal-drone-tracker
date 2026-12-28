@@ -1,0 +1,258 @@
+{
+ "what": "each tracker part off one at a time, other settings frozen",
+ "rows": {
+  "AntiUAV410_test": {
+   "sequences": 120,
+   "frozen_mSA": 71.02,
+   "off": {
+    "no camera-motion compensation": {
+     "mSA": 71.02,
+     "vs_frozen": {
+      "diff_mSA": 0.0,
+      "ci95": [
+       -0.0,
+       0.0
+      ],
+      "wins": 26,
+      "losses": 23
+     }
+    },
+    "no appearance term (w_app 0)": {
+     "mSA": 70.79,
+     "vs_frozen": {
+      "diff_mSA": -0.23,
+      "ci95": [
+       -0.52,
+       0.06
+      ],
+      "wins": 25,
+      "losses": 43
+     }
+    },
+    "no motion term (w_motion 0)": {
+     "mSA": 69.18,
+     "vs_frozen": {
+      "diff_mSA": -1.84,
+      "ci95": [
+       -2.68,
+       -1.02
+      ],
+      "wins": 17,
+      "losses": 65
+     }
+    },
+    "no size term (w_size 0)": {
+     "mSA": 70.98,
+     "vs_frozen": {
+      "diff_mSA": -0.05,
+      "ci95": [
+       -0.11,
+       0.02
+      ],
+      "wins": 17,
+      "losses": 37
+     }
+    },
+    "no coasting (coast 0)": {
+     "mSA": 70.95,
+     "vs_frozen": {
+      "diff_mSA": -0.07,
+      "ci95": [
+       -0.13,
+       -0.01
+      ],
+      "wins": 17,
+      "losses": 47
+     }
+    },
+    "no whole-frame re-acquire": {
+     "mSA": 71.03,
+     "vs_frozen": {
+      "diff_mSA": 0.01,
+      "ci95": [
+       0.0,
+       0.01
+      ],
+      "wins": 3,
+      "losses": 0
+     }
+    },
+    "no presence smoothing (decay 0)": {
+     "mSA": 70.96,
+     "vs_frozen": {
+      "diff_mSA": -0.06,
+      "ci95": [
+       -0.12,
+       -0.01
+      ],
+      "wins": 17,
+      "losses": 45
+     }
+    },
+    "no velocity (gain 0)": {
+     "mSA": 71.0,
+     "vs_frozen": {
+      "diff_mSA": -0.02,
+      "ci95": [
+       -0.04,
+       0.0
+      ],
+      "wins": 22,
+      "losses": 30
+     }
+    },
+    "no template update (lr 0)": {
+     "mSA": 70.94,
+     "vs_frozen": {
+      "diff_mSA": -0.08,
+      "ci95": [
+       -0.14,
+       -0.02
+      ],
+      "wins": 16,
+      "losses": 34
+     }
+    },
+    "no search-radius growth": {
+     "mSA": 71.05,
+     "vs_frozen": {
+      "diff_mSA": 0.03,
+      "ci95": [
+       -0.02,
+       0.09
+      ],
+      "wins": 18,
+      "losses": 11
+     }
+    }
+   }
+  },
+  "CST_test": {
+   "sequences": 60,
+   "frozen_mSA": 43.07,
+   "off": {
+    "no camera-motion compensation": {
+     "mSA": 43.07,
+     "vs_frozen": {
+      "diff_mSA": 0.0,
+      "ci95": [
+       -0.01,
+       0.01
+      ],
+      "wins": 32,
+      "losses": 23
+     }
+    },
+    "no appearance term (w_app 0)": {
+     "mSA": 43.67,
+     "vs_frozen": {
+      "diff_mSA": 0.6,
+      "ci95": [
+       -0.02,
+       1.24
+      ],
+      "wins": 26,
+      "losses": 32
+     }
+    },
+    "no motion term (w_motion 0)": {
+     "mSA": 43.27,
+     "vs_frozen": {
+      "diff_mSA": 0.2,
+      "ci95": [
+       -1.59,
+       2.07
+      ],
+      "wins": 21,
+      "losses": 39
+     }
+    },
+    "no size term (w_size 0)": {
+     "mSA": 43.53,
+     "vs_frozen": {
+      "diff_mSA": 0.46,
+      "ci95": [
+       0.16,
+       0.78
+      ],
+      "wins": 29,
+      "losses": 26
+     }
+    },
+    "no coasting (coast 0)": {
+     "mSA": 42.81,
+     "vs_frozen": {
+      "diff_mSA": -0.26,
+      "ci95": [
+       -0.39,
+       -0.14
+      ],
+      "wins": 23,
+      "losses": 37
+     }
+    },
+    "no whole-frame re-acquire": {
+     "mSA": 43.16,
+     "vs_frozen": {
+      "diff_mSA": 0.09,
+      "ci95": [
+       0.02,
+       0.18
+      ],
+      "wins": 11,
+      "losses": 3
+     }
+    },
+    "no presence smoothing (decay 0)": {
+     "mSA": 42.63,
+     "vs_frozen": {
+      "diff_mSA": -0.44,
+      "ci95": [
+       -0.56,
+       -0.33
+      ],
+      "wins": 12,
+      "losses": 48
+     }
+    },
+    "no velocity (gain 0)": {
+     "mSA": 43.01,
+     "vs_frozen": {
+      "diff_mSA": -0.06,
+      "ci95": [
+       -0.1,
+       -0.01
+      ],
+      "wins": 12,
+      "losses": 42
+     }
+    },
+    "no template update (lr 0)": {
+     "mSA": 43.22,
+     "vs_frozen": {
+      "diff_mSA": 0.15,
+      "ci95": [
+       -0.09,
+       0.39
+      ],
+      "wins": 22,
+      "losses": 30
+     }
+    },
+    "no search-radius growth": {
+     "mSA": 43.45,
+     "vs_frozen": {
+      "diff_mSA": 0.38,
+      "ci95": [
+       0.09,
+       0.68
+      ],
+      "wins": 28,
+      "losses": 16
+     }
+    }
+   }
+  }
+ },
+ "doc": "Tracker analyses of the frozen system, from cached detections only (no detector, no retuning).      python scripts/cpu_analyses.py ablation      -> results/paper-checks/ablation.json     python scripts/cpu_analyses.py sensitivity   -> results/paper-checks/settings_sensitivity.json     python scripts/cpu_analyses.py breakdown     -> results/paper-checks/breakdown_vs_siamdt.json  Data: Anti-UAV410 test (official toolkit rules) and CST Anti-UAV test (zero-shot, its own rules), cache a410_s10_ft, settings configs/tracker_tuned.json. Scores per sequence with tdt.metrics, the code that matches the official toolkits. Intervals: paired bootstrap over sequences, 10,000 draws. ablation: each part of the tracker switched off one at a time, everything else frozen. sensitivity: each tuned setting moved by -50/-25/-10/+10/+25/+50 %, one at a time. Sensitivity only: the   frozen settings do not change whatever this shows. breakdown: our per-sequence SA against SiamDT's (results/baselines/siamdt_test.json, A410 test) by toolkit   attribute and by target size (median visible box side, pixels). "
+}

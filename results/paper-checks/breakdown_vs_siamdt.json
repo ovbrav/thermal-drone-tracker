@@ -1,0 +1,360 @@
+{
+ "what": "ours vs SiamDT per sequence, A410 test",
+ "sequences_compared": 120,
+ "rows": {
+  "attributes": {
+   "DBC": {
+    "sequences": 21,
+    "ours_mSA": 60.74,
+    "siamdt_mSA": 53.51,
+    "ours_minus_siamdt": {
+     "diff_mSA": 7.24,
+     "ci95": [
+      4.0,
+      10.76
+     ],
+     "wins": 19,
+     "losses": 2
+    }
+   },
+   "FM": {
+    "sequences": 52,
+    "ours_mSA": 67.88,
+    "siamdt_mSA": 64.21,
+    "ours_minus_siamdt": {
+     "diff_mSA": 3.67,
+     "ci95": [
+      1.29,
+      6.07
+     ],
+     "wins": 37,
+     "losses": 15
+    }
+   },
+   "MS": {
+    "sequences": 84,
+    "ours_mSA": 73.15,
+    "siamdt_mSA": 70.65,
+    "ours_minus_siamdt": {
+     "diff_mSA": 2.5,
+     "ci95": [
+      1.19,
+      4.01
+     ],
+     "wins": 53,
+     "losses": 31
+    }
+   },
+   "NS": {
+    "sequences": 32,
+    "ours_mSA": 75.39,
+    "siamdt_mSA": 72.97,
+    "ours_minus_siamdt": {
+     "diff_mSA": 2.42,
+     "ci95": [
+      0.62,
+      4.64
+     ],
+     "wins": 21,
+     "losses": 11
+    }
+   },
+   "OC": {
+    "sequences": 12,
+    "ours_mSA": 55.39,
+    "siamdt_mSA": 43.94,
+    "ours_minus_siamdt": {
+     "diff_mSA": 11.44,
+     "ci95": [
+      7.28,
+      15.83
+     ],
+     "wins": 12,
+     "losses": 0
+    }
+   },
+   "OV": {
+    "sequences": 31,
+    "ours_mSA": 66.3,
+    "siamdt_mSA": 59.06,
+    "ours_minus_siamdt": {
+     "diff_mSA": 7.24,
+     "ci95": [
+      4.28,
+      10.75
+     ],
+     "wins": 28,
+     "losses": 3
+    }
+   },
+   "SS": {
+    "sequences": 87,
+    "ours_mSA": 68.06,
+    "siamdt_mSA": 64.03,
+    "ours_minus_siamdt": {
+     "diff_mSA": 4.03,
+     "ci95": [
+      2.29,
+      5.87
+     ],
+     "wins": 63,
+     "losses": 24
+    }
+   },
+   "SV": {
+    "sequences": 27,
+    "ours_mSA": 64.41,
+    "siamdt_mSA": 60.64,
+    "ours_minus_siamdt": {
+     "diff_mSA": 3.78,
+     "ci95": [
+      1.4,
+      6.47
+     ],
+     "wins": 19,
+     "losses": 8
+    }
+   },
+   "TC": {
+    "sequences": 81,
+    "ours_mSA": 67.91,
+    "siamdt_mSA": 63.98,
+    "ours_minus_siamdt": {
+     "diff_mSA": 3.93,
+     "ci95": [
+      2.35,
+      5.69
+     ],
+     "wins": 58,
+     "losses": 23
+    }
+   },
+   "TS": {
+    "sequences": 33,
+    "ours_mSA": 61.36,
+    "siamdt_mSA": 55.99,
+    "ours_minus_siamdt": {
+     "diff_mSA": 5.37,
+     "ci95": [
+      1.91,
+      8.71
+     ],
+     "wins": 27,
+     "losses": 6
+    }
+   }
+  },
+  "target_size_px": {
+   "0-8": {
+    "sequences": 2,
+    "ours_mSA": 75.16,
+    "siamdt_mSA": 62.56,
+    "ours_minus_siamdt": {
+     "diff_mSA": 12.59,
+     "ci95": [
+      8.95,
+      16.24
+     ],
+     "wins": 2,
+     "losses": 0
+    }
+   },
+   "8-16": {
+    "sequences": 24,
+    "ours_mSA": 58.01,
+    "siamdt_mSA": 52.65,
+    "ours_minus_siamdt": {
+     "diff_mSA": 5.35,
+     "ci95": [
+      0.96,
+      9.32
+     ],
+     "wins": 21,
+     "losses": 3
+    }
+   },
+   "16-32": {
+    "sequences": 25,
+    "ours_mSA": 72.49,
+    "siamdt_mSA": 72.32,
+    "ours_minus_siamdt": {
+     "diff_mSA": 0.17,
+     "ci95": [
+      -0.98,
+      1.3
+     ],
+     "wins": 14,
+     "losses": 11
+    }
+   },
+   "32-up": {
+    "sequences": 69,
+    "ours_mSA": 74.9,
+    "siamdt_mSA": 72.27,
+    "ours_minus_siamdt": {
+     "diff_mSA": 2.63,
+     "ci95": [
+      1.1,
+      4.42
+     ],
+     "wins": 42,
+     "losses": 27
+    }
+   }
+  },
+  "all": {
+   "sequences": 120,
+   "ours_mSA": 71.02,
+   "siamdt_mSA": 68.19,
+   "ours_minus_siamdt": {
+    "diff_mSA": 2.83,
+    "ci95": [
+     1.51,
+     4.21
+    ],
+    "wins": 79,
+    "losses": 41
+   }
+  },
+  "worst10": [
+   {
+    "sequence": "3700000000002_133828_2",
+    "ours_SA": 19.92,
+    "siamdt_SA": 9.72,
+    "size_px": 8.0,
+    "attributes": [
+     "TC",
+     "OV",
+     "FM",
+     "OC",
+     "DBC",
+     "TS",
+     "SS"
+    ]
+   },
+   {
+    "sequence": "3700000000002_153139_2",
+    "ours_SA": 20.08,
+    "siamdt_SA": 18.9,
+    "size_px": 8.0,
+    "attributes": [
+     "TC",
+     "OV",
+     "SV",
+     "FM",
+     "DBC",
+     "TS",
+     "SS"
+    ]
+   },
+   {
+    "sequence": "new21_train_newfix",
+    "ours_SA": 21.53,
+    "siamdt_SA": 23.04,
+    "size_px": 12.2,
+    "attributes": [
+     "TC",
+     "SV",
+     "FM",
+     "DBC",
+     "TS",
+     "SS",
+     "MS"
+    ]
+   },
+   {
+    "sequence": "3700000000002_140908_1",
+    "ours_SA": 28.52,
+    "siamdt_SA": 26.73,
+    "size_px": 12.4,
+    "attributes": [
+     "TC",
+     "OV",
+     "FM",
+     "OC",
+     "DBC",
+     "TS",
+     "SS"
+    ]
+   },
+   {
+    "sequence": "20190925_124000_1_7",
+    "ours_SA": 36.17,
+    "siamdt_SA": 19.8,
+    "size_px": 32.6,
+    "attributes": [
+     "TC",
+     "FM",
+     "SS",
+     "MS"
+    ]
+   },
+   {
+    "sequence": "3700000000002_162623_1",
+    "ours_SA": 36.49,
+    "siamdt_SA": 23.21,
+    "size_px": 12.4,
+    "attributes": [
+     "TC",
+     "OV",
+     "SV",
+     "FM",
+     "OC",
+     "DBC",
+     "TS",
+     "SS",
+     "MS"
+    ]
+   },
+   {
+    "sequence": "20190925_124000_1_8",
+    "ours_SA": 41.1,
+    "siamdt_SA": 31.37,
+    "size_px": 34.2,
+    "attributes": [
+     "TC",
+     "SS",
+     "MS"
+    ]
+   },
+   {
+    "sequence": "20190925_124000_1_5",
+    "ours_SA": 41.68,
+    "siamdt_SA": 34.09,
+    "size_px": 34.4,
+    "attributes": [
+     "TC",
+     "SS",
+     "MS"
+    ]
+   },
+   {
+    "sequence": "new10_train_newfix",
+    "ours_SA": 45.72,
+    "siamdt_SA": 75.9,
+    "size_px": 9.9,
+    "attributes": [
+     "FM",
+     "TS",
+     "SS"
+    ]
+   },
+   {
+    "sequence": "3700000000002_135232_2",
+    "ours_SA": 47.7,
+    "siamdt_SA": 36.0,
+    "size_px": 11.4,
+    "attributes": [
+     "TC",
+     "OV",
+     "SV",
+     "FM",
+     "OC",
+     "TS",
+     "SS"
+    ]
+   }
+  ]
+ },
+ "doc": "Tracker analyses of the frozen system, from cached detections only (no detector, no retuning).      python scripts/cpu_analyses.py ablation      -> results/paper-checks/ablation.json     python scripts/cpu_analyses.py sensitivity   -> results/paper-checks/settings_sensitivity.json     python scripts/cpu_analyses.py breakdown     -> results/paper-checks/breakdown_vs_siamdt.json  Data: Anti-UAV410 test (official toolkit rules) and CST Anti-UAV test (zero-shot, its own rules), cache a410_s10_ft, settings configs/tracker_tuned.json. Scores per sequence with tdt.metrics, the code that matches the official toolkits. Intervals: paired bootstrap over sequences, 10,000 draws. ablation: each part of the tracker switched off one at a time, everything else frozen. sensitivity: each tuned setting moved by -50/-25/-10/+10/+25/+50 %, one at a time. Sensitivity only: the   frozen settings do not change whatever this shows. breakdown: our per-sequence SA against SiamDT's (results/baselines/siamdt_test.json, A410 test) by toolkit   attribute and by target size (median visible box side, pixels). "
+}

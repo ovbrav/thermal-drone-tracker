@@ -1,0 +1,13 @@
+{
+ "split": "test",
+ "sequences": 120,
+ "frames": 129691,
+ "variant": "antiuav410",
+ "config": "configs/tracker_tuned.json",
+ "frames_same_present_absent_call": 129691,
+ "frames_differing": 0,
+ "max_box_diff_px_on_agreeing_frames": 0.001,
+ "sequences_with_differences": [],
+ "cpp_tool_output": "tracked 120 sequences, 129691 frames; tracker alone 1.61 us/frame",
+ "note": "Anti-UAV410 test, every sequence; same cached detections into both trackers; scores only (timing fields removed)"
+}
