@@ -1,4 +1,4 @@
-"""Seed table for the detector + tracker: the released run (seed 1) and seeds 2 and 3 from scripts/seed_runs.sh.
+"""Seed table for the detector + tracker: the released run (seed 1) and the repeat seeds from scripts/seed_runs.sh.
 
 Every number comes from the untouched official toolkits (Anti-UAV410, CST Anti-UAV). Per seed: test mSA on both
 sets, then mean, sample sd and min-max over seeds, and a per-sequence paired comparison with SiamDT's released
@@ -48,7 +48,7 @@ def official_per_sequence(ds: str, res_dir: Path) -> dict[str, float]:
 
 def runs() -> dict[str, dict[str, Path]]:
     out = {"seed 1 (released, a410_s10_ft)": {ds: Path(f"results/a410_s10_ft/{ds}/test/tracker_tuned").resolve() for ds in TOOLKITS}}
-    for k in (2, 3):
+    for k in range(2, 10):
         pick = D / f"runs/a410_s10_seed{k}/picked.txt"
         if pick.exists():
             use = pick.read_text().strip()
@@ -98,7 +98,7 @@ def main(argv=None) -> None:
             "ties": int((diff == 0).sum()),
         }
     out = {
-        "note": "Official-toolkit test mSA per seed; seeds 2 and 3 repeat the released recipe with a new seed, "
+        "note": "Official-toolkit test mSA per seed; every seed after 1 repeats the released recipe with a new seed, "
         "model picked on val, tracker retuned on val only, test and CST tracked once each.",
         "siamdt_anti_uav410_official": round(100 * float(np.mean(list(siam.values()))), 2),
         "per_seed": table,
