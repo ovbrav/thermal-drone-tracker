@@ -62,3 +62,19 @@ def test_results_round_trip(tmp_path):
     p = tmp_path / "r" / "seq.txt"
     write_results(p, [[1.23456, 2, 3, 4], [], np.array([1.0, 2, 3, 4])])
     assert read_results(p) == [[1.235, 2.0, 3.0, 4.0], [], [1.0, 2.0, 3.0, 4.0]]
+
+
+def test_cst_flags_use_the_toolkit_order_and_drop_the_count():
+    import sys
+    from pathlib import Path
+
+    import pytest
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from seed_analyses import cst_flags
+
+    flags = cst_flags("0,0,1,1,0,0,0,1,1,1,0,2")  # building_66: 2 = how many of the first six are set
+    assert [k for k, v in flags.items() if v] == ["SV", "TC", "TS", "SS", "MS"]
+    assert len(flags) == 11
+    with pytest.raises(ValueError):
+        cst_flags("0,0,1,1,0,0,0,1,1,1,0")

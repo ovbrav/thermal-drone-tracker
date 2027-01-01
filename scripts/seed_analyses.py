@@ -43,7 +43,8 @@ SETS = {
 CONFIGS = {"frozen": {}, "box on every frame": {"present": 0.0, "coast": 10**9}} | OFF
 TOTALS = ("frames", "visible_frames", "absent_frames", "missed_frames", "wrong_object_frames",
           "low_iou_frames", "false_alarm_frames")
-# Order of the CST toolkit's flag files; tdt.data reads the ten Anti-UAV410 flags only.
+# Columns 0-10 of the CST toolkit's flag files, named as in its experiments/cstanti_uav.py (att_name); tdt.data
+# reads the ten Anti-UAV410 flags only. Column 11 is not an attribute: it counts how many of columns 0-5 are set.
 CST_ATTRIBUTES = ("OC", "OV", "SV", "TC", "DBC", "CDB", "FM", "TS", "SS", "MS", "NS")
 _G = {}
 
@@ -56,14 +57,20 @@ def seed_files(k: int) -> tuple[str, Path]:
     return picked, REPO / f"configs/tracker_tuned_seed{k}.json"
 
 
+def cst_flags(text: str) -> dict[str, int]:
+    v = [int(float(x)) for x in text.replace(",", " ").split()]
+    if len(v) != 12 or v[11] != sum(v[:6]) or not set(v[:11]) <= {0, 1}:
+        raise ValueError(f"unexpected CST attribute line: {text!r}")
+    return dict(zip(CST_ATTRIBUTES, v))
+
+
 def _init(name: str, cache: str, config: str) -> None:
     folder, toolkit = SETS[name]
     root, att = ROOT / "raw" / folder / "test", ROOT / "_toolkits" / toolkit / "annos/test/att"
     seqs = load_split(root, att)
     if name == "CST_test":
         for s in seqs:
-            flags = (att / f"{s.name}.txt").read_text().replace(",", " ").split()
-            s.attributes = {k: int(float(v)) for k, v in zip(CST_ATTRIBUTES, flags, strict=True)}
+            s.attributes = cst_flags((att / f"{s.name}.txt").read_text())
     _G.update(seqs=seqs, variant=variant_for(seqs), cache=ROOT / "cache" / cache / folder / "test",
               cfg=load_config(Path(config)))
 
